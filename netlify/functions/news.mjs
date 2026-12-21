@@ -38,7 +38,7 @@ export default async (req) => {
 async function read(feed, kw) {
   try {
     const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 6000);
-    const r = await fetch(feed.url, { signal: ctl.signal, headers: { 'user-agent': 'TuteeConnectNews/1.0 (+https://tuteeconnect.com)' } });
+    const r = await fetch(feed.url, { signal: ctl.signal, headers: { 'user-agent': 'TuteeConnectNews/1.0 (+https://www.tuteeconnect.com)' } });
     clearTimeout(t);
     if (!r.ok) return [];
     const out = [];
@@ -48,6 +48,7 @@ async function read(feed, kw) {
       if (m) { title = m[1]; if (!it.source) source = m[2]; }
       const low = title.toLowerCase();
       if (kw.length && !kw.some(k => low.includes(k))) continue;
+      if (!relevant(low)) continue;
       if (!/^https:\/\//.test(it.link)) continue;
       out.push({ title: title.slice(0, 160), link: it.link, source: source.slice(0, 60), date: it.date });
     }
@@ -69,4 +70,15 @@ function parse(xml) {
     if (title && link) out.push({ title, link: link.replace(/&amp;/g, '&'), source, date: d && !isNaN(d) ? d.toISOString() : '' });
   }
   return out;
+}
+
+// Only UAE higher-education, student-visa and Green/Golden Residence news reaches the ticker.
+// A headline must name one of these topics and none of the off-topic ones (crime, sport, other
+// countries' training schemes, school-level news …).
+const TOPIC = /\b(universit(y|ies)|college|campus(es)?|higher education|student visa|student residence|students? in (the )?uae|scholarships?|tuition|degree|graduates?|khda|caa|accreditation|admissions?|golden (visa|residence)|green (visa|residence)|residence visa|emirates id|mohre|ministry of higher education)\b/;
+const OFF = /\b(police|crime|arrest(ed)?|court|jail|fraud|scam|killed|dies?|dead|death|accident|crash|fire|flood|rain|weather|football|cricket|tennis|match|league|nigeria(n|ns)?|pakistan(i|is)?|bangladesh(i|is)?|philippines|filipinos?|traffic|lottery|celebrity|concert|recipe|stocks?|crypto)\b/;
+export function relevant(low) {
+  if (!TOPIC.test(low) || OFF.test(low)) return false;
+  if (/\bschools?\b/.test(low) && !/\b(universit(y|ies)|college|higher education|campus)/.test(low)) return false;
+  return true;
 }

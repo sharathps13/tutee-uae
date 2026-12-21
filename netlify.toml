@@ -1,8 +1,9 @@
 # Netlify site configuration — one Netlify site per country landing page.
 #
-# Canonical copy: _tooling/netlify/netlify.toml. Pushed into every country
-# folder by _tooling/install_netlify.py. Edit it there, never in a country
-# folder — the installer asserts the copies are identical.
+# This repository is the source of truth for this file. The shared generator
+# (_tooling, the tutee-tooling repo) is retired for this site: its copy predates
+# the November 2026 security and SEO work, so never run _tooling/install_netlify.py
+# against this folder. Edit this file here.
 #
 # There is no build step. The site is plain static HTML/CSS/JS plus one
 # dependency-free function, so Netlify publishes the folder as-is. Nothing to
@@ -14,7 +15,7 @@
 
 # Node 18+ gives the function global fetch, which is why it needs no npm deps.
 [build.environment]
-  NODE_VERSION = "20"
+  NODE_VERSION = "22"
 
 # The pages post to /api/enquiry (same origin). The function also declares this
 # path itself via `export const config`, so this redirect is belt-and-braces:
@@ -48,7 +49,7 @@
       style-src 'self' 'unsafe-inline'; \
       img-src 'self' data:; \
       font-src 'self'; \
-      connect-src 'self' https://*.supabase.co; \
+      connect-src 'self'; \
       form-action 'self'; \
       base-uri 'self'; \
       object-src 'none'; \
@@ -96,3 +97,651 @@
   for = "/api/*"
   [headers.values]
     Cache-Control = "no-store"
+<<<<<<< Updated upstream
+=======
+
+# ---------------------------------------------------------- internal files (404)
+# publish = "." serves every tracked file. These paths are working files, not pages: docs,
+# build tooling, templates, Apps Script source, function source and archives. Answer them with
+# the site 404 page so they are neither readable nor indexed. No page loads anything under them.
+# The files stay in the repo; delete a rule to publish its path again.
+[[redirects]]
+  from = "/README.md"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/.gitignore"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/apps-script/*"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/google-sheet/*"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/serve.py"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/Start Local Server.command"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/Start%20Local%20Server.command"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/netlify/*"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/README-v29.md"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/README-v30.md"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/README-v31.md"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/README-v32.md"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/README-v33.md"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/README-v34.md"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/README-v35.md"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/README-v36.md"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/README-v37.md"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/README-v38.md"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/README-v39.md"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/README-v40.md"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/README-v41.md"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/README-v42.md"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/README-v43.md"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/README-v44.md"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/README-v45.md"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/README-v46.md"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/README-v47.md"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/README-v48.md"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/README-v49.md"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/README-v50.md"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/README-v51.md"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/README-v52.md"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/README-v53.md"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/README-v54.md"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/README-v55.md"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/README-v56.md"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/README-v57.md"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/README-v58.md"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/README-v59.md"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/README-v60.md"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/README-v61.md"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/README-v62.md"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/README-v63.md"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/README-v64.md"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/README-v65.md"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/README-v66.md"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/README-v67.md"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/README-v68.md"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/README-v69.md"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/README-v70.md"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/README-v71.md"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/README-v72.md"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/README-v73.md"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/README-v74.md"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/README-v75.md"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/README-v76.md"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/README-v77.md"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/README-v78.md"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/README-v79.md"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/README-v80.md"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/README-v81.md"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/README-v82.md"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/README-v83.md"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/README-v84.md"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/README-v85.md"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/README-v86.md"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/README-v87.md"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/README-v88.md"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/README-v89.md"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/README-v91.md"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/README-v92.md"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/README-v93.md"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/README-v94.md"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/README-v95.md"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/README-v96.md"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/README-v97.md"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/README-v98.md"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/README-v99.md"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/README-v100.md"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/README-v101.md"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/README-v102.md"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/README-v103.md"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/README-v104.md"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/README-v105.md"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/README-v106.md"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/README-v107.md"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/README-v108.md"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/README-v109.md"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/README-v110.md"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/README-v111.md"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/README-v112.md"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/README-v113.md"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/README-v114.md"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/README-v115.md"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/README-v116.md"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/README-v117.md"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/README-v118.md"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/README-v119.md"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/README-v120.md"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/README-v121.md"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/README-v122.md"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/README-v123.md"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/README-v124.md"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/README-v125.md"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/README-v126.md"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/README-v127.md"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/README-v128.md"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/README-v129.md"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/README-v130.md"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/README-v131.md"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/README-v132.md"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/README-v133.md"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/README-v134.md"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/README-v135.md"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/README-v136.md"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/README-v137.md"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/README-v138.md"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/README-v139.md"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/README-v141.md"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/README-v142.md"
+  to = "/404.html"
+  status = 404
+  force = true
+
+# Tracked but unused files (not loaded by any page): answer 404 so they are not served.
+[[redirects]]
+  from = "/assets/js/main.js"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/assets/js/supabase-config.js"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/assets/js/supabase-data.js"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/netlify.toml"
+  to = "/404.html"
+  status = 404
+  force = true
+
+# Not loaded by the current pages (Dec 2026): the original photos folder (credits only) and legacy styles.
+[[redirects]]
+  from = "/assets/img/photos/*"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/assets/css/main.css"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/assets/css/quicksand.css"
+  to = "/404.html"
+  status = 404
+  force = true
+>>>>>>> Stashed changes

@@ -7,10 +7,18 @@
  * identical, with one addition: the lead is also written to Supabase, which is
  * now the system of record.
  *
+<<<<<<< Updated upstream
  * Deployed at /.netlify/functions/enquiry and exposed as POST /api/enquiry by
  * the redirect in netlify.toml. Shared byte-for-byte by every country site;
  * the canonical copy lives in _tooling/serverless/ and is pushed out by
  * _tooling/install_netlify.py — edit it there, never in a country folder.
+=======
+ * Served at POST /api/enquiry through `config.path` at the bottom of this file
+ * (which also carries the Netlify rate limit); netlify.toml has no redirect for it.
+ * This repository's copy is the source of truth: it has the rate limit and Origin
+ * check that the old _tooling copy lacks, so never let _tooling/install_netlify.py
+ * overwrite it (_tooling is retired for this site).
+>>>>>>> Stashed changes
  *
  *   * No key of any kind is present in the frontend. RESEND_API_KEY and
  *     SUPABASE_SERVICE_ROLE_KEY live only in the Netlify environment, are never
@@ -45,7 +53,7 @@ const RESEND_ENDPOINT = 'https://api.resend.com/emails';
 const DEFAULT_FROM = 'Tutee Connect Website <enquiries@tuteeconnect.com>';
 
 const MAX_BODY_BYTES = 16 * 1024;
-const SEND_TIMEOUT_MS = 20000;
+const SEND_TIMEOUT_MS = 8000;   // stay inside Netlify's 10 s limit for synchronous functions
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -201,7 +209,8 @@ export function buildEmail(f, country) {
   if (country) rows.push(['Landing Page', country]);
   if (f.page) rows.push(['Submitted From', f.page]);
   const LABELS = { state: 'State', course: 'Course', shortlisted_universities: 'Shortlisted Universities',
-    preferred_call_time: 'Preferred Call Time', lead_source: 'Lead Source' };
+    preferred_call_time: 'Preferred Call Time', lead_source: 'Lead Source',
+    degree_level: 'Degree Level', target_intake: 'Target Intake' };
   rows.push(...f.extras.map(([k, v]) => [LABELS[k] || k, v]));
   rows.push(['Source', f.from_name]);
 
@@ -295,6 +304,8 @@ export function scriptLead(f, country) {
     course: ex.course || '',
     lead_source: ex.lead_source || `${c} Landing Page`,
     call_time: ex.preferred_call_time || 'Any time',
+    degree_level: ex.degree_level || '',
+    target_intake: ex.target_intake || '',
     destination: f.destination,
     page: f.page,
   };
@@ -396,7 +407,7 @@ export async function handle(rawBody, headers = {}) {
       payload: {
         success: false,
         message: 'We could not send your enquiry right now. Please try again, '
-          + 'or email business@tuteeconnect.com.',
+          + 'or email info@tuteeconnect.com.',
       },
     };
   }
@@ -442,6 +453,55 @@ function json(status, payload) {
   });
 }
 
+<<<<<<< Updated upstream
+=======
+/** True for a plain HTML form post (JavaScript off): the browser sends form
+ * encoding and asks for HTML. The site's own script sends JSON and asks for
+ * JSON, so it keeps getting JSON. */
+export function wantsHtml(req) {
+  const type = (req.headers.get('content-type') || '').toLowerCase();
+  const accept = (req.headers.get('accept') || '').toLowerCase();
+  const formPost = type.startsWith('application/x-www-form-urlencoded') || type.startsWith('multipart/form-data');
+  return formPost && accept.includes('text/html');
+}
+
+/** A small, readable confirmation or error page for visitors without JavaScript.
+ * Same look as 404.html; no scripts, so it works under the site's strict CSP. */
+export function htmlPage(status, payload) {
+  const ok = status === 200 && payload && payload.success === true;
+  const title = ok ? 'Thank you, your enquiry was received' : 'Your enquiry was not sent';
+  const heading = ok ? 'Thank you!' : 'Please check your details';
+  const message = esc((payload && payload.message) || (ok ? OK_MESSAGE : 'Something went wrong. Please try again.'));
+  const actions = ok
+    ? '<a class="btn primary" href="/">Back to Study in the UAE</a>'
+    : '<a class="btn primary" href="/#contact">Back to the form</a><a class="btn" href="mailto:info@tuteeconnect.com">Email us instead</a>';
+  const html = '<!doctype html><html lang="en"><head><meta charset="utf-8">'
+    + '<meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">'
+    + `<title>${title} | Tutee Connect UAE</title><link rel="icon" href="/assets/img/logo/icon.png">`
+    + '<style>*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px 16px;'
+    + 'background:#f7ecd6;color:#2a2117;font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}'
+    + 'main{max-width:34rem;text-align:center}.chip{display:inline-block;background:#fff;border-radius:14px;padding:10px 16px;'
+    + 'margin-bottom:28px;box-shadow:0 1px 3px rgba(42,33,23,.15)}.chip img{display:block;height:44px;width:auto}'
+    + 'h1{font-size:clamp(1.8rem,5vw,2.4rem);line-height:1.2;margin:0 0 12px}p{margin:0 0 28px;color:#5a4a37}'
+    + 'nav{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}a.btn{display:inline-block;padding:12px 20px;'
+    + 'border-radius:999px;text-decoration:none;font-weight:600;border:2px solid #2a2117;color:#2a2117}'
+    + 'a.btn.primary{background:#2a2117;color:#f7ecd6}a.btn:focus-visible{outline:3px solid #b5761c;outline-offset:3px}</style>'
+    + '</head><body><main>'
+    + '<a class="chip" href="/" aria-label="Tutee Connect home"><img src="/assets/img/logo/logo-trim.webp" alt="Tutee Connect" width="160" height="44"></a>'
+    + `<h1>${heading}</h1><p role="${ok ? 'status' : 'alert'}">${message}</p><nav>${actions}</nav>`
+    + '</main></body></html>';
+  return new Response(html, {
+    status,
+    headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex' },
+  });
+}
+
+/** JSON for the site's script; a readable page for a no-JavaScript form post. */
+function reply(asHtml, status, payload) {
+  return asHtml ? htmlPage(status, payload) : json(status, payload);
+}
+
+>>>>>>> Stashed changes
 /** Netlify Functions v2 entry point. */
 export default async function (req) {
   if (req.method === 'GET') return json(200, health());
@@ -479,7 +539,7 @@ export default async function (req) {
     return json(500, {
       success: false,
       message: 'We could not send your enquiry right now. Please email '
-        + 'business@tuteeconnect.com directly.',
+        + 'info@tuteeconnect.com directly.',
     });
   }
 }

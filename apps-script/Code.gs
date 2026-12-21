@@ -190,11 +190,15 @@ function doPost(e) {
     lead.name, lead.phone, lead.email, lead.state, lead.shortlist,
     lead.course, lead.source, lead.callTime
   ].map(safeCell_);
+  // UAE leads carry two more columns: Degree Level and Target Intake.
+  if (lead.country === 'UAE') row.push(safeCell_(lead.degree || '—'), safeCell_(lead.intake || '—'));
 
   var lock = LockService.getScriptLock();
   lock.waitLock(20000);
   try {
-    getLeadsSheet_(lead.tab).appendRow(row);
+    var sh = getLeadsSheet_(lead.tab);
+    if (row.length > HEADERS.length) ensureExtraHeaders_(sh, UAE_EXTRA_HEADERS);
+    sh.appendRow(row);
   } finally {
     lock.releaseLock();
   }
@@ -253,6 +257,8 @@ function normalise_(b) {
     course: s(b.course, 300) || '—',
     source: s(b.lead_source, 300) || 'Website',
     callTime: s(b.call_time, 80) || 'Not specified',
+    degree: s(b.degree_level, 60),
+    intake: s(b.target_intake, 60),
     interest: s(b.destination, 600),
     page: s(b.page, 200)
   };
@@ -285,8 +291,20 @@ function getLeadsSheet_(name) {
   return sheet;
 }
 
+var UAE_EXTRA_HEADERS = ['Degree Level', 'Target Intake'];
+
+/** Adds header cells for columns beyond HEADERS (UAE tab), once. */
+function ensureExtraHeaders_(sheet, extra) {
+  var col = HEADERS.length + 1;
+  var cur = sheet.getRange(1, col, 1, extra.length).getValues()[0];
+  if (cur.join('') === extra.join('')) return;
+  sheet.getRange(1, col, 1, extra.length).setValues([extra])
+    .setBackground(HEADER_BG).setFontColor('#ffffff').setFontWeight('bold').setVerticalAlignment('middle');
+}
+
 function sendLeadEmail_(lead, row) {
   var rows = HEADERS.map(function (h, i) { return [h, String(row[i]).replace(/^'/, '')]; });
+  if (row.length > HEADERS.length) UAE_EXTRA_HEADERS.forEach(function (h, i) { rows.push([h, String(row[HEADERS.length + i]).replace(/^'/, '')]); });
   if (lead.interest) rows.push(['Interested In', lead.interest]);
   if (lead.page) rows.push(['Submitted From', lead.page]);
 

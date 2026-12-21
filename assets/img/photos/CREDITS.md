@@ -3,10 +3,10 @@
 All four photographs are UAE subjects sourced from Wikimedia Commons. Two are
 **CC BY**, which makes the footer credit line a licence obligation rather than a
 courtesy; the other two are **CC0** and are credited anyway, as on the other
-pages. The line is rendered from the `data-photo-credit` element and generated
-from `PHOTO_CREDIT` in `_tooling/localise_ae.py`. If you swap any photo, update
-this file **and** that constant, then re-run `localise_ae.py`, `assemble.py uae`
-and `build_unipage.py uae`.
+pages. The line was generated from `PHOTO_CREDIT` in `_tooling/localise_ae.py`, which is
+retired for this site. Since November 2026 the pages are maintained in this
+repository, so if you swap any photo, update this file **and** the credit line in
+the pages themselves.
 
 CC BY-SA, NC and ND images were deliberately avoided, as on the other nine
 pages. That rule cost several otherwise ideal candidates here: most of the
