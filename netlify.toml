@@ -17,18 +17,14 @@
 [build.environment]
   NODE_VERSION = "22"
 
-# The pages post to /api/enquiry (same origin). The function also declares this
-# path itself via `export const config`, so this redirect is belt-and-braces:
-# it keeps the endpoint working on older Netlify function runtimes too.
+# /api/news is mapped to its function by this redirect (news.mjs declares no path).
+# /api/enquiry has NO redirect on purpose: enquiry.mjs claims that path itself via
+# `export const config` (needed for its Netlify rate limit), and a redirect to
+# /.netlify/functions/enquiry would 404 because a function with a custom path no
+# longer answers on its default address.
 [[redirects]]
   from = "/api/news"
   to = "/.netlify/functions/news"
-  status = 200
-  force = true
-
-[[redirects]]
-  from = "/api/enquiry"
-  to = "/.netlify/functions/enquiry"
   status = 200
   force = true
 
@@ -97,8 +93,6 @@
   for = "/api/*"
   [headers.values]
     Cache-Control = "no-store"
-<<<<<<< Updated upstream
-=======
 
 # ---------------------------------------------------------- internal files (404)
 # publish = "." serves every tracked file. These paths are working files, not pages: docs,
@@ -744,4 +738,3 @@
   to = "/404.html"
   status = 404
   force = true
->>>>>>> Stashed changes

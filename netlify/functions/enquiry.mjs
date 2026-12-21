@@ -7,18 +7,11 @@
  * identical, with one addition: the lead is also written to Supabase, which is
  * now the system of record.
  *
-<<<<<<< Updated upstream
- * Deployed at /.netlify/functions/enquiry and exposed as POST /api/enquiry by
- * the redirect in netlify.toml. Shared byte-for-byte by every country site;
- * the canonical copy lives in _tooling/serverless/ and is pushed out by
- * _tooling/install_netlify.py — edit it there, never in a country folder.
-=======
  * Served at POST /api/enquiry through `config.path` at the bottom of this file
  * (which also carries the Netlify rate limit); netlify.toml has no redirect for it.
  * This repository's copy is the source of truth: it has the rate limit and Origin
  * check that the old _tooling copy lacks, so never let _tooling/install_netlify.py
  * overwrite it (_tooling is retired for this site).
->>>>>>> Stashed changes
  *
  *   * No key of any kind is present in the frontend. RESEND_API_KEY and
  *     SUPABASE_SERVICE_ROLE_KEY live only in the Netlify environment, are never
@@ -425,22 +418,28 @@ export async function handle(rawBody, headers = {}) {
   return { status: 200, payload: { success: true, message: OK_MESSAGE } };
 }
 
-/** What the GET probe reports: whether config is present, never what it is. */
+/** What the public GET probe reports: that the endpoint is alive and which build
+ * is live. The recipient, sender and which providers are configured are not
+ * published — check the function log or the Netlify environment settings. */
 export function health() {
   return {
     success: true,
     endpoint: 'enquiry',
-    version: 'uae-v141.2',                         // bump to confirm which build is live
-    recipient: MAIL_TO,
-    provider: 'resend',
-    runtime: 'netlify-functions',
-    resend_configured: Boolean((process.env.RESEND_API_KEY || '').trim()),
-    supabase_configured: Boolean((process.env.SUPABASE_URL || '').trim()
-      && (process.env.SUPABASE_SERVICE_ROLE_KEY || '').trim()),
-    apps_script_configured: Boolean((process.env.APPS_SCRIPT_URL || '').trim()),
-    from: (process.env.MAIL_FROM || DEFAULT_FROM).trim(),
-    country: resolveCountry('') || '(inferred per request)',
+    version: 'uae-v143',                           // bump to confirm which build is live
   };
+}
+
+/** A browser on another site cannot forge Origin, so a foreign Origin is refused.
+ * Requests without one (some privacy tools strip it) are still accepted, and the
+ * per-IP rate limit in `config` applies to every request. */
+export function foreignOrigin(req) {
+  const origin = req.headers.get('origin');
+  if (!origin) return false;
+  let host;
+  try { host = new URL(origin).host.toLowerCase(); } catch { return true; }
+  const own = [req.headers.get('x-forwarded-host'), req.headers.get('host')];
+  try { own.push(new URL(req.url).host); } catch { /* ignore */ }
+  return !own.filter(Boolean).some((h) => h.toLowerCase() === host);
 }
 
 function json(status, payload) {
@@ -453,8 +452,6 @@ function json(status, payload) {
   });
 }
 
-<<<<<<< Updated upstream
-=======
 /** True for a plain HTML form post (JavaScript off): the browser sends form
  * encoding and asks for HTML. The site's own script sends JSON and asks for
  * JSON, so it keeps getting JSON. */
@@ -501,7 +498,6 @@ function reply(asHtml, status, payload) {
   return asHtml ? htmlPage(status, payload) : json(status, payload);
 }
 
->>>>>>> Stashed changes
 /** Netlify Functions v2 entry point. */
 export default async function (req) {
   if (req.method === 'GET') return json(200, health());
@@ -510,19 +506,25 @@ export default async function (req) {
     return json(405, { success: false, message: 'Method not allowed.' });
   }
 
+  if (foreignOrigin(req)) {
+    return json(403, { success: false, message: 'Please use the form on our website.' });
+  }
+
+  const asHtml = wantsHtml(req);
+
   const declared = Number(req.headers.get('content-length') || 0);
   if (declared > MAX_BODY_BYTES) {
-    return json(413, { success: false, message: 'Submission too large.' });
+    return reply(asHtml, 413, { success: false, message: 'Submission too large.' });
   }
 
   let raw = '';
   try {
     raw = await req.text();
   } catch {
-    return json(400, { success: false, message: 'Could not read the submission.' });
+    return reply(asHtml, 400, { success: false, message: 'Could not read the submission.' });
   }
   if (raw.length > MAX_BODY_BYTES) {          // chunked requests declare no length
-    return json(413, { success: false, message: 'Submission too large.' });
+    return reply(asHtml, 413, { success: false, message: 'Submission too large.' });
   }
 
   const headers = {
@@ -532,11 +534,11 @@ export default async function (req) {
 
   try {
     const { status, payload } = await handle(raw, headers);
-    return json(status, payload);
+    return reply(asHtml, status, payload);
   } catch (exc) {
     // never leak a key, an endpoint or provider detail to the browser
     console.error(`enquiry: unhandled: ${exc?.name}: ${exc?.message}`);
-    return json(500, {
+    return reply(asHtml, 500, {
       success: false,
       message: 'We could not send your enquiry right now. Please email '
         + 'info@tuteeconnect.com directly.',
@@ -544,7 +546,14 @@ export default async function (req) {
   }
 }
 
-// No `config.path` here: declaring a custom path switches off the default
-// /.netlify/functions/enquiry address, and netlify.toml's redirect forwards
-// /api/enquiry to exactly that address — together they produced a 404.
-// The redirect in netlify.toml alone maps /api/enquiry to this function.
+// The function claims /api/enquiry itself (the same set-up the Canada and Germany
+// sites run in production). Netlify only applies `rateLimit` to a function that
+// declares a `path`, which is why the old netlify.toml redirect was removed: keep
+// it removed — a redirect to /.netlify/functions/enquiry would 404, because a
+// function with a custom path no longer answers on that default address.
+// Rate limit: at most 5 submissions a minute per visitor IP, so a script cannot
+// flood the leads sheet or exhaust the Apps Script email quota.
+export const config = {
+  path: '/api/enquiry',
+  rateLimit: { windowLimit: 5, windowSize: 60, aggregateBy: ['ip', 'domain'] },
+};

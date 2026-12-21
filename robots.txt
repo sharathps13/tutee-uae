@@ -1,0 +1,6 @@
+# Tutee Connect — Study in Dubai & the UAE
+User-agent: *
+Allow: /
+Disallow: /api/
+
+Sitemap: https://uaetutee.netlify.app/sitemap.xml
