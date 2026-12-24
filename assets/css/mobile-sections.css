@@ -7,17 +7,20 @@
 /* keeps the desktop gap between the contact cards, which a phone-only button now separates */
 .tcf-card + .mb-fold + .tcf-card { margin-top: 12px; }
 
-/* ---------- the enquiry photo fades into the footer, so there is no hard edge between them */
+/* ---------- the enquiry photo stays as it is; only its last strip, below the text, blends into the footer */
+.finale { padding-bottom: 120px; }
 .finale::after {
-  content: ""; position: absolute; z-index: -1; left: 0; right: 0; bottom: 0; height: min(420px, 45%); pointer-events: none;
-  background: linear-gradient(to bottom, transparent, color-mix(in srgb, var(--espresso) 35%, transparent) 35%, color-mix(in srgb, var(--espresso) 82%, transparent) 68%, var(--espresso) 94%);
+  content: ""; position: absolute; z-index: -1; left: 0; right: 0; bottom: 0; height: 130px; pointer-events: none;
+  background: linear-gradient(to bottom, transparent, color-mix(in srgb, var(--espresso) 10%, transparent) 18%, color-mix(in srgb, var(--espresso) 34%, transparent) 38%, color-mix(in srgb, var(--espresso) 66%, transparent) 58%, color-mix(in srgb, var(--espresso) 90%, transparent) 78%, var(--espresso) 96%);
 }
 
 /* the gold scroll line on wide screens fades out just above the footer */
-.foot .tcf { position: relative; }
-.foot .tcf::before {
-  content: ""; position: absolute; left: 0; bottom: 100%; width: 96px; height: 64px; pointer-events: none;
-  background: linear-gradient(to bottom, transparent, var(--espresso));
+@media (min-width: 761px) {
+  .foot .tcf::before {
+    content: ""; position: absolute; left: 29px; bottom: 100%; width: 40px; height: 64px; pointer-events: none;
+    background: linear-gradient(to bottom, transparent, var(--espresso));
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 40% 60%, transparent); mask-image: linear-gradient(90deg, transparent, #000 40% 60%, transparent);
+  }
 }
 
 /* ---------- footer colours, all screens: the page's espresso, cream and gold */
@@ -101,54 +104,86 @@
   .glance-t th { font-size: 14px; letter-spacing: 0; text-transform: none; }
   .glance-t caption { font-size: 14px; }
 
-  /* ---------- questions and chat: chat first */
+  /* ---------- services: the card follows a sideways swipe */
+  #services .orb-deck { touch-action: pan-y; }
+  #services .wrap { overflow: visible !important; } /* the section itself still clips at the screen edge */
+  #services .orb-card.is-drag { user-select: none; -webkit-user-select: none; }
+  #services .orb-card.is-back { transition: translate .25s ease-out, opacity .25s; }
+  #services .orb.is-live .orb-deck.is-next .orb-card.is-on { animation: svcNext .3s cubic-bezier(.2, .8, .2, 1) both; }
+  #services .orb.is-live .orb-deck.is-prev .orb-card.is-on { animation: svcPrev .3s cubic-bezier(.2, .8, .2, 1) both; }
+  @keyframes svcNext { from { opacity: 0; transform: translateX(60px); } to { opacity: 1; transform: none; } }
+  @keyframes svcPrev { from { opacity: 0; transform: translateX(-60px); } to { opacity: 1; transform: none; } }
+
+  /* ---------- questions: ask bar, its answer, then the common questions */
   #ask.ask { padding-block: 44px; background: #241a12; }
+  #ask, #ask ~ *, .foot { overflow-anchor: none; } /* otherwise the page jumps when an answer opens */
   #ask .ask-grid { display: flex; flex-direction: column; align-items: stretch; gap: 0; }
   #ask .ask-copy { display: contents; }
-  #ask .ask-k, #ask .ask-copy .lede, #ask .ak-faq-k { display: none; }
+  #ask .ask-k, #ask .ask-copy .lede { display: none; }
   #ask #ask-h { order: 1; font-size: 36px; color: #f6efe2; }
   #ask #ask-h em { color: #d9b878; }
-  #ask .ak-home { order: 2; display: block; margin-top: 18px; }
-  #ask .mb-fold { order: 3; margin-top: 4px; color: #d9b878; }
-  #ask .ak-faq { order: 4; margin-top: 8px; }
-  #ask .ak-faq summary { min-height: 56px; }
-  #ask .ak-faq details summary span:first-child { font-size: 17px; }
-  #ask .ak-faq .answer { padding: 0 18px 18px; font-size: 16px; }
-  #ask .ak-faq .faq-cta { color: #f0cf94; white-space: normal; }
+  .aq-lead { display: block; order: 2; margin: 10px 0 0; font-size: 16px; line-height: 1.45; color: #cbbda6; }
+  #ask .ak-home { order: 3; display: block; margin-top: 18px; scroll-margin-top: 12px; }
 
   /* These apply while the chat sits in the section, not when it floats. */
-  .ak-home .ak-box { display: block; height: auto; min-height: 0; max-height: none; border-radius: 0; background: none; box-shadow: none; overflow: visible; }
-  .ak-home .ak-head { display: none; }
-  .ak-home .ak-box:has(.ak-reset:not([hidden])) .ak-head { display: flex; padding: 0 0 12px; border: 0; }
-  .ak-home .ak-reset { width: auto; height: 44px; padding: 0 16px; font-size: 14px; }
-  .ak-home .ak-reset span { display: inline; }
-  .ak-home .ak-who b { font-size: 16px; }
-  .ak-home .ak-who small { display: none; }
-  .ak-home .ak-log { max-height: 62svh; padding: 0; }
-  .ak-home .ak-msg { font-size: 16px; background: #33261a; border-color: #d9b87842; }
-  .ak-home .ak-msg--me { background: #d9b878; }
-  .ak-home .ak-msg:first-child { max-width: none; padding: 0; border: 0; background: none; animation: none; }
-  .ak-home .ak-msg:first-child > p:first-child { padding: 18px; border: 1px solid #d9b87842; border-radius: 16px; background: #33261a; }
-  .ak-home .ak-start-k, .ak-home .ak-topics { display: none; }
-  .ak-home .ak-quick { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
-  .ak-home .ak-quick button {
-    min-height: 46px; padding: 8px 16px; border: 0; border-radius: 999px; background: #fff; color: #2a2118;
-    cursor: pointer; text-align: left; font: 600 15px/1.25 var(--sans);
-  }
-  .ak-home .ak-quick button:active { background: #f3ebdd; }
-  .ak-home .ak-act { min-height: 44px; padding: 8px 16px; font-size: 15px; }
-  .ak-home .ak-sugg { gap: 8px; padding: 12px 0 0; }
-  .ak-home .ak-sugg:empty { display: none; }
-  .ak-home .ak-chip--sm { min-height: 44px; padding: 8px 16px; font-size: 15px; }
-  .ak-home .ak-form { display: grid; gap: 12px; margin: 16px 0 0; padding: 0; border-radius: 0; background: none; }
+  .ak-home .ak-box { position: relative; display: flex; flex-direction: column; height: auto; min-height: 0; max-height: none; border-radius: 0; background: none; box-shadow: none; overflow: visible; }
+  .ak-home .ak-form { order: 1; display: flex; align-items: center; gap: 6px; margin: 0; padding: 5px 5px 5px 18px; border-radius: 999px; background: #fff; box-shadow: none; }
   .ak-home .ak-form::before, .ak-home .ak-form::after { display: none; }
-  .ak-home .ak-in { width: 100%; min-height: 54px; padding: 0 16px; border: 1px solid #8f7f6a; border-radius: 12px; background: #fff; color: #2a2118; caret-color: #a3111f; text-overflow: ellipsis; }
+  .ak-home .ak-form:focus-within { outline: 3px solid #d9b878; outline-offset: 2px; }
+  .ak-home .ak-in { flex: 1; min-width: 0; min-height: 48px; padding: 0; border: 0; border-radius: 0; background: none; color: #2a2118; caret-color: #a3111f; font-size: 16px; text-overflow: ellipsis; outline: 0; }
   .ak-home .ak-in::placeholder { color: #6b5a46; opacity: 1; }
-  .ak-home .ak-in:focus-visible { outline: 3px solid #d9b878; outline-offset: 2px; }
-  .ak-home .ak-send { width: 100%; height: 54px; border-radius: 999px; background: #a3111f; animation: none; }
-  .ak-home .ak-send::before, .ak-home .ak-send svg { display: none; }
-  .ak-home .ak-send::after { content: "Send"; font: 700 16px/1 var(--sans); color: #fff; }
-  .ak-home .ak-note { padding: 12px 0 0; font-size: 14px; line-height: 1.45; text-align: left; color: #cbbda6; }
+  .ak-home .ak-send { flex: none; width: 48px; height: 48px; border-radius: 50%; background: #a3111f; color: #fff; animation: none; }
+  .ak-home .ak-send::before { display: none; }
+
+  /* questions that match what is being typed */
+  .ak-home .ak-sugg { order: 2; display: none; }
+  .ak-home .ak-sugg.is-ta { display: block; margin-top: 8px; padding: 4px 16px; border-radius: 18px; background: #fbf8f2; }
+  .ak-home .ak-sugg .ak-chip {
+    display: block; width: 100%; min-height: 50px; padding: 12px 0; border: 0; border-radius: 0; background: none; color: #2a2118;
+    text-align: left; white-space: normal; font: 600 16px/1.35 var(--sans); animation: none;
+  }
+  .ak-home .ak-sugg .ak-chip + .ak-chip { border-top: 1px solid #2a21181f; }
+
+  /* only the latest question and its answer */
+  .ak-home .ak-log, .ak-home .ak-note, .ak-home .ak-head { display: none; }
+  .ak-home .ak-box:has(.ak-reset:not([hidden])) .ak-log { order: 3; display: block; max-height: none; margin-top: 12px; padding: 18px; border-radius: 18px; background: #fbf8f2; overflow: visible; }
+  .ak-home .ak-box:has(.ak-reset:not([hidden])) .ak-note { order: 5; display: block; padding: 10px 0 0; font-size: 14px; line-height: 1.45; text-align: left; color: #cbbda6; }
+  .ak-home .ak-log .ak-msg:not(:nth-last-child(-n + 2)) { display: none; }
+  .ak-home .ak-log .ak-msg { max-width: none; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; color: #4a3d2e; font-size: 16px; line-height: 1.55; animation: none; }
+  .ak-home .ak-log .ak-msg--me { padding-right: 74px; color: #241a12; font: 500 20px/1.25 var(--serif); }
+  .ak-home .ak-log .ak-msg--me p { font: inherit; }
+  .ak-home .ak-log .ak-msg--bot { margin-top: 10px; }
+  .ak-home .ak-log .ak-typing { min-height: 26px; }
+  .ak-home .ak-log .ak-acts { margin-top: 14px; }
+  .ak-home .ak-log .ak-act { min-height: 46px; padding: 8px 18px; border: 0; background: #a3111f; color: #fff; font-size: 15px; }
+  .ak-home .ak-log .ak-act--alt { background: #f0e6d3; color: #241a12; }
+  .ak-home .ak-box:has(.ak-reset:not([hidden])) .ak-head { position: absolute; z-index: 1; top: 78px; right: 8px; display: block; margin: 0; padding: 0; border: 0; background: none; }
+  .ak-home .ak-head > :not(.ak-reset) { display: none; }
+  .ak-home .ak-reset { width: auto; height: 44px; padding: 0 10px; border: 0; background: none; color: #7a4f24; font: 700 15px/1 var(--sans); text-decoration: underline; text-underline-offset: 4px; }
+  .ak-home .ak-reset svg, .ak-home .ak-reset span { display: none; }
+  .ak-home .ak-reset::after { content: "Clear"; }
+  .ak-home .ak-box:has(.is-ta) :is(.ak-log, .ak-head, .ak-note) { display: none !important; }
+
+  .aq-try { display: flex; gap: 8px; margin: 14px -20px 0; padding: 0 20px; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; }
+  .aq-try::-webkit-scrollbar { display: none; }
+  .aq-try button { flex: none; min-height: 44px; padding: 0 16px; border: 1px solid #d9b87866; border-radius: 999px; background: none; color: #f6efe2; cursor: pointer; font: 600 15px/1 var(--sans); }
+  .aq-try button:active { background: #33261a; }
+  .aq-try button:focus-visible, .aq-more:focus-visible { outline: 2px solid #d9b878; outline-offset: 2px; }
+
+  #ask .ak-faq-k { order: 4; display: block; margin: 30px 0 0; color: #e8c98a; font: 500 23px/1.2 var(--serif); letter-spacing: -.01em; text-transform: none; scroll-margin-top: 12px; }
+  #ask .ak-faq { order: 5; margin: 12px 0 0; padding: 2px 18px; border: 0; border-radius: 18px; background: #fbf8f2; }
+  #ask .ak-faq details { margin: 0; border: 0; border-radius: 0; background: none; box-shadow: none; scroll-margin-top: 12px; }
+  #ask .ak-faq details + details { border-top: 1px solid #2a21181f; }
+  #ask .ak-faq summary { grid-template-columns: 1fr 32px; min-height: 60px; padding: 14px 0; gap: 14px; color: #2a2118; }
+  #ask .ak-faq summary::before, .ak-home .ak-sugg.is-ta::before { content: none; }
+  #ask .ak-faq summary span:first-child { color: #2a2118; font: 600 16px/1.35 var(--sans); letter-spacing: 0; }
+  #ask .ak-faq details[open] summary span:first-child { color: #a3111f; }
+  #ask .ak-faq .pm { color: #7a4f24; }
+  #ask .ak-faq .answer { padding: 0 0 18px; color: #4a3d2e; font-size: 16px; line-height: 1.55; }
+  #ask .ak-faq .answer p { color: inherit; }
+  #ask .ak-faq .faq-cta { display: flex; width: fit-content; align-items: center; min-height: 44px; color: #a3111f; white-space: normal; }
+  .js #ask .ak-faq:not(.is-all) details:nth-of-type(n + 6) { display: none; }
+  .js .aq-more { order: 6; display: block; width: 100%; min-height: 50px; margin-top: 10px; border: 1px solid #d9b87866; border-radius: 999px; background: none; color: #e8c98a; cursor: pointer; font: 700 16px/1 var(--sans); }
 
   /* ---------- footer: countries in a grid, contacts as rows, the rest folded */
   .foot { color: #cbbda6; }
@@ -249,7 +284,8 @@
   .why-band > .wrap:last-child { padding-bottom: 32px; }
 
   /* ---------- enquiry: ends with the form; the footer below has the same contacts */
-  .finale { padding-bottom: 32px; }
+  .finale { padding-bottom: 96px; }
+  .finale::after { height: 108px; }
 
   @media (prefers-reduced-motion: reduce) {
     .gl-card, .gl-go, .gl-back, #relocate .rc-list .rc .rc-card { transition: none !important; }

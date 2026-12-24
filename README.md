@@ -21,14 +21,15 @@ other country get `index.html` as it is.
 ## Phone layouts (December 2026)
 
 At 760px and narrower, these sections of `index.html` use their own layouts: choose your emirate, world
-campuses, residence pathway, family residence, at a glance, questions and chat, enquiry, and footer. They come from `assets/css/mobile-sections.css`; `assets/js/mobile-sections.js`
+campuses, services, residence pathway, family residence, at a glance, questions and chat, enquiry, and footer. They come from `assets/css/mobile-sections.css`; `assets/js/mobile-sections.js`
 runs their behaviour. On wider screens that stylesheet only sets the
 footer colours; everything else there comes from `uae.css`. Things to keep in mind:
 
 - Each emirate photo is shown uncropped using its width-to-height ratio (`--r`). Update it when a photo changes.
 - `.mb-only` elements show on phones only. The fact tiles repeat figures from the table below them, so update both.
-- Each quick question above the chat (`data-ak-ask`) must match a question in `chat-kb.js`
-  (or `chat-kb-ae.js` for the UAE version) word for word; it then always gets that question's answer.
+- Example questions under the ask bar (`.aq-try`) go to the chat like typed ones. Those answered from `chat-kb.js`
+  (or `chat-kb-ae.js` for the UAE version) must match a question there word for word.
+- The service card swipe and the ask bar behaviour are in `mobile-sections.js`; the bar shows the latest answer only.
 
 ## October 2026 redesign of `index.html` ("After Hours")
 
