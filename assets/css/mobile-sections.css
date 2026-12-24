@@ -1,0 +1,147 @@
+/* Phone layouts (760px and narrower) for four sections of index.html:
+   family residence, at a glance, questions and chat, footer.
+   Loaded after uae.css, which still styles these sections on wider screens.
+   .mb-only = shown on phones only, .dk-only = hidden on phones. */
+.mb-only { display: none; }
+/* keeps the desktop gap between the contact cards, which a phone-only button now separates */
+.tcf-card + .mb-fold + .tcf-card { margin-top: 12px; }
+
+@media (max-width: 760px) {
+  .dk-only { display: none !important; }
+  .mb-in { display: inline; }
+
+  /* A button that shows the element right after it. Without JavaScript the
+     button is hidden and the content simply stays open. */
+  .js .mb-fold {
+    display: flex; align-items: center; gap: 12px; width: 100%; min-height: 56px; padding: 8px 0;
+    border: 0; background: none; color: inherit; cursor: pointer; text-align: left;
+    font: 700 16px/1.3 var(--sans);
+  }
+  .js .mb-fold::after { content: "+"; margin-left: auto; font: 400 26px/1 var(--sans); color: #7a4f24; }
+  .js .mb-fold[aria-expanded="true"]::after { content: "–"; }
+  .js .mb-fold[aria-expanded="false"] + * { display: none !important; }
+  .js .mb-fold:focus-visible { outline: 2px solid #a3111f; outline-offset: 2px; border-radius: 8px; }
+  .js .mb-fold--link { justify-content: flex-start; color: #7a4f24; text-decoration: underline; text-underline-offset: 4px; }
+  .js .mb-fold--link::after { display: none; }
+
+  /* ---------- family residence: one photo, three facts */
+  #life .family.fam2 { display: block; margin: 28px 0; border: 0; border-radius: 0; background: none; box-shadow: none; }
+  .family.fam2 .fam-year, .family.fam2 .fam-tool, .family.fam2 .fam-static, .family.fam2 .fam-copy > p { display: none !important; }
+  .fam-ph { display: block; margin: 0 0 22px; }
+  .fam-ph img { display: block; width: 100%; height: max(300px, 60vw); object-fit: cover; object-position: 50% 32%; border-radius: 18px; }
+  .family.fam2 .fam-copy { padding: 0; gap: 0 !important; }
+  .family.fam2 .fam-copy .display { font-size: 33px; line-height: 1.1; }
+  .fam-facts { display: block; list-style: none; margin: 14px 0 0; padding: 0; }
+  .fam-facts li { padding: 14px 0; border-bottom: 1px solid #2a211829; }
+  .fam-facts b { display: block; font-size: 16px; color: #2a2118; }
+  .fam-facts span { display: block; margin-top: 2px; font-size: 15px; line-height: 1.45; color: #5f4f3d; }
+  .family.fam2 .fam-copy .btn {
+    --bg: #a3111f; --fg: #fff; justify-content: center; min-height: 52px; margin: 22px 0 0 !important; font-size: 16px;
+  }
+
+  /* ---------- at a glance: fact tiles, full table one tap away */
+  .gl-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; list-style: none; margin: 0; padding: 0; }
+  .gl-tiles li { padding: 18px 16px; border: 1px solid #2a211829; border-radius: 16px; background: #fff; }
+  .gl-tiles b { display: block; font: 400 38px/1 var(--serif); letter-spacing: -.02em; color: #7a4f24; }
+  .gl-tiles span { display: block; margin-top: 8px; font-size: 15px; line-height: 1.35; color: #5f4f3d; }
+  .js .glance .mb-fold { margin-top: 8px; }
+  .glance-t th { font-size: 14px; letter-spacing: 0; text-transform: none; }
+  .glance-t caption { font-size: 14px; }
+
+  /* ---------- questions and chat: chat first */
+  #ask.ask { padding-block: 44px; background: #241a12; }
+  #ask .ask-grid { display: flex; flex-direction: column; align-items: stretch; gap: 0; }
+  #ask .ask-copy { display: contents; }
+  #ask .ask-k, #ask .ask-copy .lede, #ask .ak-faq-k { display: none; }
+  #ask #ask-h { order: 1; font-size: 36px; color: #f6efe2; }
+  #ask #ask-h em { color: #d9b878; }
+  #ask .ak-home { order: 2; display: block; margin-top: 18px; }
+  #ask .mb-fold { order: 3; margin-top: 4px; color: #d9b878; }
+  #ask .ak-faq { order: 4; margin-top: 8px; }
+  #ask .ak-faq summary { min-height: 56px; }
+  #ask .ak-faq details summary span:first-child { font-size: 17px; }
+  #ask .ak-faq .answer { padding: 0 18px 18px; font-size: 16px; }
+  #ask .ak-faq .faq-cta { color: #f0cf94; white-space: normal; }
+
+  /* These apply while the chat sits in the section, not when it floats. */
+  .ak-home .ak-box { display: block; height: auto; min-height: 0; max-height: none; border-radius: 0; background: none; box-shadow: none; overflow: visible; }
+  .ak-home .ak-head { display: none; }
+  .ak-home .ak-box:has(.ak-reset:not([hidden])) .ak-head { display: flex; padding: 0 0 12px; border: 0; }
+  .ak-home .ak-reset { width: auto; height: 44px; padding: 0 16px; font-size: 14px; }
+  .ak-home .ak-reset span { display: inline; }
+  .ak-home .ak-who b { font-size: 16px; }
+  .ak-home .ak-who small { display: none; }
+  .ak-home .ak-log { max-height: 62svh; padding: 0; }
+  .ak-home .ak-msg { font-size: 16px; background: #33261a; border-color: #d9b87842; }
+  .ak-home .ak-msg--me { background: #d9b878; }
+  .ak-home .ak-msg:first-child { max-width: none; padding: 0; border: 0; background: none; animation: none; }
+  .ak-home .ak-msg:first-child > p:first-child { padding: 18px; border: 1px solid #d9b87842; border-radius: 16px; background: #33261a; }
+  .ak-home .ak-start-k, .ak-home .ak-topics { display: none; }
+  .ak-home .ak-quick { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .ak-home .ak-quick button {
+    min-height: 46px; padding: 8px 16px; border: 0; border-radius: 999px; background: #fff; color: #2a2118;
+    cursor: pointer; text-align: left; font: 600 15px/1.25 var(--sans);
+  }
+  .ak-home .ak-quick button:active { background: #f3ebdd; }
+  .ak-home .ak-act { min-height: 44px; padding: 8px 16px; font-size: 15px; }
+  .ak-home .ak-sugg { gap: 8px; padding: 12px 0 0; }
+  .ak-home .ak-sugg:empty { display: none; }
+  .ak-home .ak-chip--sm { min-height: 44px; padding: 8px 16px; font-size: 15px; }
+  .ak-home .ak-form { display: grid; gap: 12px; margin: 16px 0 0; padding: 0; border-radius: 0; background: none; }
+  .ak-home .ak-form::before, .ak-home .ak-form::after { display: none; }
+  .ak-home .ak-in { width: 100%; min-height: 54px; padding: 0 16px; border: 1px solid #8f7f6a; border-radius: 12px; background: #fff; color: #2a2118; caret-color: #a3111f; text-overflow: ellipsis; }
+  .ak-home .ak-in::placeholder { color: #6b5a46; opacity: 1; }
+  .ak-home .ak-in:focus-visible { outline: 3px solid #d9b878; outline-offset: 2px; }
+  .ak-home .ak-send { width: 100%; height: 54px; border-radius: 999px; background: #a3111f; animation: none; }
+  .ak-home .ak-send::before, .ak-home .ak-send svg { display: none; }
+  .ak-home .ak-send::after { content: "Send"; font: 700 16px/1 var(--sans); color: #fff; }
+  .ak-home .ak-note { padding: 12px 0 0; font-size: 14px; line-height: 1.45; text-align: left; color: #cbbda6; }
+
+  /* ---------- footer: countries in a grid, contacts as rows, the rest folded */
+  .foot { background: #fbf8f2; color: #5f4f3d; }
+  .foot .tcf { padding: 36px 20px 0; background: none; color: #2a2118; font-family: var(--sans); }
+  .tcf-grid { display: flex; flex-direction: column; align-items: stretch; gap: 0; }
+  .tcf-about, .tcf-stats, .tcf-reply { display: none; }
+  .tcf-logo img { height: 62px; margin: 0; }
+  .tcf-col--dest { order: 1; margin-top: 26px; }
+  .tcf-col--talk { order: 2; display: flex; flex-direction: column; margin-top: 32px; }
+  .tcf-col--explore { order: 3; }
+  .foot .tcf .tcf-h { padding: 0; border: 0; color: #2a2118; font: 500 23px/1.2 var(--serif); letter-spacing: -.01em; text-transform: none; }
+  .tcf-hi { display: none; }
+  .js .tcf-col--explore .tcf-h { display: none; }
+  .tcf-chips { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 14px !important; }
+  .foot .tcf .tcf-chip {
+    gap: 10px; height: auto; min-height: 52px !important; padding: 0 12px; border: 1px solid #2a211829; border-radius: 16px;
+    background: #fff; box-shadow: none; color: #2a2118 !important; font-size: 16px; font-weight: 600; transform: none;
+  }
+  .foot .tcf .tcf-chip.is-on { border: 2px solid #7a4f24; padding: 0 11px; }
+  .tcf-chip img { width: 28px; height: 20px; border-radius: 3px; }
+  .tcf-chip span { white-space: normal; line-height: 1.2; }
+  @media (max-width: 350px) { .foot .tcf .tcf-chip { gap: 7px; padding: 0 7px; } .foot .tcf .tcf-chip.is-on { padding: 0 6px; } }
+  .foot .tcf .tcf-card { margin: 0; border-radius: 0; background: none; box-shadow: none; }
+  .tcf-col--talk .tcf-h { margin-bottom: 6px !important; }
+  .tcf-col--talk .tcf-card--web { order: 1; }
+  .tcf-col--talk .mb-fold { order: 2; }
+  .tcf-col--talk .tcf-card--addr { order: 3; padding-bottom: 12px; border-bottom: 1px solid #2a211829; }
+  .foot .tcf .tcf-row { gap: 14px; min-height: 64px !important; padding: 10px 0; border: 0; border-bottom: 1px solid #2a211829; }
+  .foot .tcf .tcf-card--addr .tcf-row { min-height: 0 !important; border: 0; padding: 6px 0; }
+  .tcf-ri { display: none; }
+  .tcf-rt small { font-size: 16px; font-weight: 700; letter-spacing: 0; line-height: 1.35; text-transform: none; color: #2a2118; }
+  .tcf-rt b { font-size: 15px; font-weight: 500; line-height: 1.45; color: #5f4f3d; }
+  a.tcf-row::after { margin-left: auto; font-weight: 700; color: #7a4f24; }
+  a.tcf-row[href*="wa.me"]::after { content: "Chat"; }
+  a.tcf-row[href^="tel:"]::after { content: "Call"; }
+  a.tcf-row[href^="mailto:"]::after { content: "Write"; }
+  .tcf-card--web a.tcf-row[href^="https:"]::after { content: "Open"; }
+  .foot .tcf .mb-fold { border-bottom: 1px solid #2a211829; }
+  .foot .tcf .mb-fold[aria-expanded="true"] { border-bottom-color: transparent; }
+  .tcf-links { margin: 0 !important; padding-bottom: 8px !important; border-bottom: 1px solid #2a211829; }
+  .tcf-links li + li { border: 0; }
+  .tcf-links a { min-height: 44px !important; font-size: 16px; }
+  .tcf-ic { display: none; }
+  .foot-mark--habibi { display: none; }
+  .foot .credits { padding-bottom: 12px; font-size: 14px; color: #5f4f3d; }
+  .foot > .wrap .mb-fold { color: #2a2118; border-bottom: 1px solid #2a211829; }
+  .foot .credits a, .foot .legal a { color: #7a4f24; text-decoration: underline; text-underline-offset: 3px; }
+  .foot .legal { font-size: 14px; }
+}

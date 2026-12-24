@@ -7,6 +7,27 @@
 > this folder. Edit the files here directly. Notes below that mention `_tooling` are kept for
 > history.
 
+## Regional home page (December 2026)
+
+Visitors in the UAE get a version of the home page written for UAE residents. India and every
+other country get `index.html` as it is.
+
+- `netlify/edge-functions/region.mjs` reads the visitor's country from Netlify and swaps the copy.
+- `index.html` holds the India text between markers: `<!--r:hero-sub-->…<!--/r-->`. Keep the markers when editing.
+- `netlify/regions/ae.mjs` holds the UAE text for the same keys; `assets/js/chat-kb-ae.js` holds the UAE chat answers.
+- On the live site, `/?region=ae` and `/?region=in` show either version from anywhere. `serve.py` always shows the India version.
+- Enquiries from the UAE version arrive with the lead source "UAE Landing Page (UAE resident version)".
+
+## Phone layouts for four sections (December 2026)
+
+At 760px and narrower, the family residence, at a glance, questions and chat, and footer sections of
+`index.html` use their own layouts from `assets/css/mobile-sections.css`; `assets/js/mobile-sections.js`
+runs their show/hide buttons. Wider screens still use `uae.css` alone. Two things to keep in mind:
+
+- `.mb-only` elements show on phones only. The fact tiles repeat figures from the table below them, so update both.
+- Each quick question above the chat (`data-ak-ask`) must match a question in `chat-kb.js`
+  (or `chat-kb-ae.js` for the UAE version) word for word; it then always gets that question's answer.
+
 ## October 2026 redesign of `index.html` ("After Hours")
 
 `index.html` is hand-maintained and **no longer comes from `assemble.py uae`**:
