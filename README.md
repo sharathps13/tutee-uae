@@ -18,12 +18,14 @@ other country get `index.html` as it is.
 - On the live site, `/?region=ae` and `/?region=in` show either version from anywhere. `serve.py` always shows the India version.
 - Enquiries from the UAE version arrive with the lead source "UAE Landing Page (UAE resident version)".
 
-## Phone layouts for four sections (December 2026)
+## Phone layouts (December 2026)
 
-At 760px and narrower, the family residence, at a glance, questions and chat, and footer sections of
-`index.html` use their own layouts from `assets/css/mobile-sections.css`; `assets/js/mobile-sections.js`
-runs their show/hide buttons. Wider screens still use `uae.css` alone. Two things to keep in mind:
+At 760px and narrower, these sections of `index.html` use their own layouts: choose your emirate, world
+campuses, residence pathway, family residence, at a glance, questions and chat, enquiry, and footer. They come from `assets/css/mobile-sections.css`; `assets/js/mobile-sections.js`
+runs their behaviour. On wider screens that stylesheet only sets the
+footer colours; everything else there comes from `uae.css`. Things to keep in mind:
 
+- Each emirate photo is shown uncropped using its width-to-height ratio (`--r`). Update it when a photo changes.
 - `.mb-only` elements show on phones only. The fact tiles repeat figures from the table below them, so update both.
 - Each quick question above the chat (`data-ak-ask`) must match a question in `chat-kb.js`
   (or `chat-kb-ae.js` for the UAE version) word for word; it then always gets that question's answer.

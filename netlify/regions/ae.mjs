@@ -82,7 +82,7 @@ export default {
   'fam-title': 'Sponsoring <em>your own family?</em>',
 
   // ---------- at a glance
-  'glance-tile': '<b>7</b><span>emirates to choose from</span>',
+  'glance-tile': '<button type="button" class="gl-card" aria-expanded="false"><span class="gl-front"><b>7</b><span>emirates to choose from</span></span><span class="gl-back">The same residence rules apply in all seven.</span></button><a class="gl-go" href="#destinations">Compare them</a>',
   'glance-caption': 'Key facts for UAE residents, December 2026',
   'glance-visa': 'A parent, if you qualify (sons until 25; unmarried daughters with no age limit), or your licensed university or free-zone authority through ICP or GDRFA Dubai',
   'glance-local': '<th scope="row">School certificate</th><td>Ministry of Education equivalency is often required if you finished school in the UAE; conditions depend on your curriculum</td>',

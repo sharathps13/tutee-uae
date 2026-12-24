@@ -1,10 +1,43 @@
-/* Phone layouts (760px and narrower) for four sections of index.html:
-   family residence, at a glance, questions and chat, footer.
-   Loaded after uae.css, which still styles these sections on wider screens.
+/* Footer colours for every screen, and phone layouts (760px and narrower) for these sections of index.html: choose your emirate,
+   world campuses, residence pathway, family residence, at a glance,
+   questions and chat, enquiry, footer.
+   Loaded after uae.css, which otherwise still styles these sections on wider screens.
    .mb-only = shown on phones only, .dk-only = hidden on phones. */
 .mb-only { display: none; }
 /* keeps the desktop gap between the contact cards, which a phone-only button now separates */
 .tcf-card + .mb-fold + .tcf-card { margin-top: 12px; }
+
+/* ---------- the enquiry photo fades into the footer, so there is no hard edge between them */
+.finale::after {
+  content: ""; position: absolute; z-index: -1; left: 0; right: 0; bottom: 0; height: min(420px, 45%); pointer-events: none;
+  background: linear-gradient(to bottom, transparent, color-mix(in srgb, var(--espresso) 35%, transparent) 35%, color-mix(in srgb, var(--espresso) 82%, transparent) 68%, var(--espresso) 94%);
+}
+
+/* the gold scroll line on wide screens fades out just above the footer */
+.foot .tcf { position: relative; }
+.foot .tcf::before {
+  content: ""; position: absolute; left: 0; bottom: 100%; width: 96px; height: 64px; pointer-events: none;
+  background: linear-gradient(to bottom, transparent, var(--espresso));
+}
+
+/* ---------- footer colours, all screens: the page's espresso, cream and gold */
+.foot .tcf {
+  --tcf-red: #d9b878; --tcf-red-ink: #e8c98a; --tcf-pink: #d9b87824; --tcf-line: #d9b87859;
+  --tcf-ink: #f6efe2; --tcf-text: #cbbda6; --tcf-muted: #b5a58d; --tcf-rule: #d9b8782e;
+  background: var(--espresso); font-family: var(--sans); /* solid, so the gold scroll line stays behind it */
+}
+.foot .tcf .tcf-h { font-family: var(--sans); }
+.tcf-logo { padding: 12px 18px; border-radius: 14px; background: #fbf8f2; }
+.tcf-logo img { margin: 0; }
+.tcf-hi--solid { color: #241a12; }
+.tcf-links a { color: #f6efe2 !important; }
+.tcf-chev { color: #b5a58d; }
+.foot .tcf .tcf-chip { background: #33261a; box-shadow: 0 0 0 1px #d9b87842; color: #f6efe2 !important; }
+.foot .tcf .tcf-chip.is-on { background: #d9b878; box-shadow: none; color: #241a12 !important; }
+.foot .tcf .tcf-card { background: #33261a; box-shadow: 0 0 0 1px #d9b87833; }
+.tcf-row + .tcf-row { border-top-color: #d9b87829; }
+.tcf-row--wa .tcf-ri { background: #25d36626; color: #4fd98a; }
+.tcf-reply { background: #d9b8781f; color: #cbbda6; }
 
 @media (max-width: 760px) {
   .dk-only { display: none !important; }
@@ -39,11 +72,31 @@
     --bg: #a3111f; --fg: #fff; justify-content: center; min-height: 52px; margin: 22px 0 0 !important; font-size: 16px;
   }
 
-  /* ---------- at a glance: fact tiles, full table one tap away */
+  /* ---------- at a glance: fact tiles that turn over, full table one tap away */
   .gl-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; list-style: none; margin: 0; padding: 0; }
-  .gl-tiles li { padding: 18px 16px; border: 1px solid #2a211829; border-radius: 16px; background: #fff; }
-  .gl-tiles b { display: block; font: 400 38px/1 var(--serif); letter-spacing: -.02em; color: #7a4f24; }
-  .gl-tiles span { display: block; margin-top: 8px; font-size: 15px; line-height: 1.35; color: #5f4f3d; }
+  .gl-tiles li { position: relative; perspective: 900px; }
+  .gl-card {
+    display: grid; width: 100%; height: 100%; min-height: 146px; padding: 0; border: 0; background: none; color: inherit;
+    text-align: left; cursor: pointer; transform-style: preserve-3d; transition: transform .55s cubic-bezier(.3, .8, .3, 1);
+  }
+  .gl-card[aria-expanded="true"] { transform: rotateY(180deg); }
+  .gl-card:active .gl-front { background: #f6ecd9; }
+  .gl-card:focus-visible { outline: 2px solid #a3111f; outline-offset: 3px; border-radius: 16px; }
+  .gl-front, .gl-back { grid-area: 1 / 1; border-radius: 16px; padding: 18px 16px; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+  .gl-front { position: relative; border: 1px solid #2a211829; background: #fff; transition: background-color .2s; }
+  .gl-front::after {
+    content: "+"; position: absolute; top: 12px; right: 12px; width: 26px; height: 26px; border-radius: 50%;
+    background: #f3ebdd; color: #7a4f24; font: 500 18px/25px var(--sans); text-align: center;
+  }
+  .gl-front b { display: block; font: 400 38px/1 var(--serif); letter-spacing: -.02em; color: #7a4f24; font-variant-numeric: tabular-nums; }
+  .gl-front span { display: block; margin-top: 8px; font-size: 15px; line-height: 1.35; color: #5f4f3d; }
+  .gl-back { padding-bottom: 52px; background: #241a12; color: #f6efe2; font-size: 15px; line-height: 1.4; transform: rotateY(180deg); visibility: hidden; transition: visibility 0s .3s; }
+  .gl-card[aria-expanded="true"] .gl-back { visibility: visible; transition-delay: 0s; }
+  .gl-go {
+    position: absolute; left: 16px; bottom: 4px; display: inline-flex; align-items: center; min-height: 44px; color: #d9b878;
+    font-size: 15px; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; opacity: 0; visibility: hidden;
+  }
+  .gl-card[aria-expanded="true"] + .gl-go { opacity: 1; visibility: visible; transition: opacity .25s .3s; }
   .js .glance .mb-fold { margin-top: 8px; }
   .glance-t th { font-size: 14px; letter-spacing: 0; text-transform: none; }
   .glance-t caption { font-size: 14px; }
@@ -98,23 +151,24 @@
   .ak-home .ak-note { padding: 12px 0 0; font-size: 14px; line-height: 1.45; text-align: left; color: #cbbda6; }
 
   /* ---------- footer: countries in a grid, contacts as rows, the rest folded */
-  .foot { background: #fbf8f2; color: #5f4f3d; }
-  .foot .tcf { padding: 36px 20px 0; background: none; color: #2a2118; font-family: var(--sans); }
+  .foot { color: #cbbda6; }
+  .foot .tcf { padding: 36px 20px 0; background: none; color: #f6efe2; font-family: var(--sans); --tcf-red: #d9b878; }
   .tcf-grid { display: flex; flex-direction: column; align-items: stretch; gap: 0; }
   .tcf-about, .tcf-stats, .tcf-reply { display: none; }
-  .tcf-logo img { height: 62px; margin: 0; }
+  .tcf-logo { padding: 10px 16px; border-radius: 14px; background: #fbf8f2; }
+  .tcf-logo img { height: 56px; margin: 0; }
   .tcf-col--dest { order: 1; margin-top: 26px; }
   .tcf-col--talk { order: 2; display: flex; flex-direction: column; margin-top: 32px; }
   .tcf-col--explore { order: 3; }
-  .foot .tcf .tcf-h { padding: 0; border: 0; color: #2a2118; font: 500 23px/1.2 var(--serif); letter-spacing: -.01em; text-transform: none; }
+  .foot .tcf .tcf-h { padding: 0; border: 0; color: #e8c98a; font: 500 23px/1.2 var(--serif); letter-spacing: -.01em; text-transform: none; }
   .tcf-hi { display: none; }
   .js .tcf-col--explore .tcf-h { display: none; }
   .tcf-chips { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 14px !important; }
   .foot .tcf .tcf-chip {
-    gap: 10px; height: auto; min-height: 52px !important; padding: 0 12px; border: 1px solid #2a211829; border-radius: 16px;
-    background: #fff; box-shadow: none; color: #2a2118 !important; font-size: 16px; font-weight: 600; transform: none;
+    gap: 10px; height: auto; min-height: 52px !important; padding: 0 12px; border: 1px solid #d9b87842; border-radius: 16px;
+    background: #33261a; box-shadow: none; color: #f6efe2 !important; font-size: 16px; font-weight: 600; transform: none;
   }
-  .foot .tcf .tcf-chip.is-on { border: 2px solid #7a4f24; padding: 0 11px; }
+  .foot .tcf .tcf-chip.is-on { border: 2px solid #d9b878; padding: 0 11px; background: #33261a; color: #f6efe2 !important; }
   .tcf-chip img { width: 28px; height: 20px; border-radius: 3px; }
   .tcf-chip span { white-space: normal; line-height: 1.2; }
   @media (max-width: 350px) { .foot .tcf .tcf-chip { gap: 7px; padding: 0 7px; } .foot .tcf .tcf-chip.is-on { padding: 0 6px; } }
@@ -122,26 +176,82 @@
   .tcf-col--talk .tcf-h { margin-bottom: 6px !important; }
   .tcf-col--talk .tcf-card--web { order: 1; }
   .tcf-col--talk .mb-fold { order: 2; }
-  .tcf-col--talk .tcf-card--addr { order: 3; padding-bottom: 12px; border-bottom: 1px solid #2a211829; }
-  .foot .tcf .tcf-row { gap: 14px; min-height: 64px !important; padding: 10px 0; border: 0; border-bottom: 1px solid #2a211829; }
+  .tcf-col--talk .tcf-card--addr { order: 3; padding-bottom: 12px; border-bottom: 1px solid #d9b87833; }
+  .foot .tcf .tcf-row { gap: 14px; min-height: 64px !important; padding: 10px 0; border: 0; border-bottom: 1px solid #d9b87833; }
   .foot .tcf .tcf-card--addr .tcf-row { min-height: 0 !important; border: 0; padding: 6px 0; }
   .tcf-ri { display: none; }
-  .tcf-rt small { font-size: 16px; font-weight: 700; letter-spacing: 0; line-height: 1.35; text-transform: none; color: #2a2118; }
-  .tcf-rt b { font-size: 15px; font-weight: 500; line-height: 1.45; color: #5f4f3d; }
-  a.tcf-row::after { margin-left: auto; font-weight: 700; color: #7a4f24; }
+  .tcf-rt small { font-size: 16px; font-weight: 700; letter-spacing: 0; line-height: 1.35; text-transform: none; color: #f6efe2; }
+  .tcf-rt b { font-size: 15px; font-weight: 500; line-height: 1.45; color: #cbbda6; }
+  a.tcf-row::after { margin-left: auto; font-weight: 700; color: #d9b878; }
   a.tcf-row[href*="wa.me"]::after { content: "Chat"; }
   a.tcf-row[href^="tel:"]::after { content: "Call"; }
   a.tcf-row[href^="mailto:"]::after { content: "Write"; }
   .tcf-card--web a.tcf-row[href^="https:"]::after { content: "Open"; }
-  .foot .tcf .mb-fold { border-bottom: 1px solid #2a211829; }
+  .js .foot .mb-fold::after { color: #d9b878; }
+  .foot .tcf .mb-fold { border-bottom: 1px solid #d9b87833; }
   .foot .tcf .mb-fold[aria-expanded="true"] { border-bottom-color: transparent; }
-  .tcf-links { margin: 0 !important; padding-bottom: 8px !important; border-bottom: 1px solid #2a211829; }
+  .tcf-links { margin: 0 !important; padding-bottom: 8px !important; border-bottom: 1px solid #d9b87833; }
   .tcf-links li + li { border: 0; }
-  .tcf-links a { min-height: 44px !important; font-size: 16px; }
+  .tcf-links a { min-height: 44px !important; font-size: 16px; color: #f6efe2 !important; }
   .tcf-ic { display: none; }
   .foot-mark--habibi { display: none; }
-  .foot .credits { padding-bottom: 12px; font-size: 14px; color: #5f4f3d; }
-  .foot > .wrap .mb-fold { color: #2a2118; border-bottom: 1px solid #2a211829; }
-  .foot .credits a, .foot .legal a { color: #7a4f24; text-decoration: underline; text-underline-offset: 3px; }
+  .foot .credits { padding-bottom: 12px; font-size: 14px; color: #cbbda6; }
+  .foot > .wrap .mb-fold { color: #f6efe2; border-bottom: 1px solid #d9b87833; }
+  .foot .credits a, .foot .legal a { color: #d9b878; text-decoration: underline; text-underline-offset: 3px; }
   .foot .legal { font-size: 14px; }
+
+  /* ---------- choose your emirate: the whole photo, never cropped.
+     --r is the photo's width divided by its height; update it if a photo changes. */
+  .js-ppm #destinations .pp-pin { --r: 1.5; --phH: calc((100vw - 60px) / var(--r)); }
+  .js-ppm #destinations .pp-pin:has(#em-sharjah.is-cur) { --r: 1.773; }
+  .js-ppm #destinations .pp-pin:has(#em-ajman.is-cur) { --r: 2; }
+  .js-ppm #destinations .pp-pin:has(#em-uaq.is-cur) { --r: 1.5625; }
+  .js-ppm #destinations .pp-pin:has(#em-rak.is-cur) { --r: 1.3316; }
+  .ppm-nav { top: calc(84px + var(--phH) / 2); }
+  .ppm-count { transform: translateY(calc(var(--phH) / 2 - 24px)); }
+
+  /* ---------- residence pathway: the card in the middle of the screen is highlighted */
+  #relocate .rc-list { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  #relocate .rc-list .rc .rc-card { opacity: 1; filter: none; transform: none; transition: opacity .4s, filter .4s, transform .45s cubic-bezier(.2, .8, .2, 1), box-shadow .4s; }
+  #relocate .rc-list.has-now .rc .rc-card { opacity: .5; filter: saturate(.55); transform: scale(.965); }
+  #relocate .rc-list.has-now .rc.is-now .rc-card { opacity: 1; filter: none; transform: none; box-shadow: 0 0 0 3px #d9a85a, 0 30px 46px -26px #28190ab3; }
+
+  /* ---------- world campuses: about one screen instead of two */
+  .why-band .why-grid { padding-bottom: 0 !important; gap: 14px; }
+  .why-copy .lede { display: none !important; }
+  .wb-lead { display: block; margin: 8px 0 0; font-size: 16px; line-height: 1.45; color: #5f4f3d; }
+  .wb-tabs { gap: 8px; margin-top: 14px; }
+  .wb-tab { grid-template-columns: auto minmax(0, 1fr); column-gap: 8px; min-height: 48px; padding: 6px 10px; border-radius: 12px; }
+  .wb-tab b { display: none; }
+  .wb-tab i { grid-area: 1 / 1; font: 500 21px/1 var(--serif); letter-spacing: 0; }
+  .wb-tab i::after { content: none; }
+  .wb-tab span { display: block; grid-area: 1 / 2; font-size: 14px; line-height: 1.15; }
+  .wb-board { padding: 14px 12px 6px; }
+  .wb-top { font-size: 14px; letter-spacing: .04em; text-transform: none; }
+  .wb-head, .wb-where { display: none; }
+  .wb-rows { overflow: visible; padding: 8px 0 0; -webkit-mask-image: none; mask-image: none; }
+  .wb-rows li { display: flex; align-items: center; min-height: 42px; padding: 6px 12px; background-image: none; }
+  .wb-name { font-size: 16px; line-height: 1.2; }
+  .js .wb-board:not(.is-all) .wb-rows li:nth-child(n + 4) { display: none; }
+  .js .wb-more { display: block; width: 100%; min-height: 46px; border: 0; background: none; color: #d9b878; cursor: pointer; font: 700 15px/1 var(--sans); }
+  .js .wb-more.is-none { visibility: hidden; }
+  .wb-more:focus-visible { outline: 2px solid #d9b878; outline-offset: -4px; border-radius: 12px; }
+  .why-band .why--cards {
+    display: flex; gap: 12px; margin: 18px -20px 0; padding: 0 20px 4px; overflow-x: auto; scroll-snap-type: x mandatory;
+    scroll-padding-left: 20px; overscroll-behavior-x: contain; scrollbar-width: none;
+  }
+  .why--cards::-webkit-scrollbar { display: none; }
+  .why--cards li { flex: 0 0 min(66vw, 300px); min-height: 172px; padding: 16px 16px 20px; scroll-snap-align: start; }
+  .why--cards li::before { left: 16px; }
+  .why--cards .wc-n { display: none; }
+  .why-band .why-strip { margin-top: 18px; padding: 0; border: 0; background: none; box-shadow: none; }
+  .why-band .why-strip p { display: none; }
+  .why-band > .wrap:last-child { padding-bottom: 32px; }
+
+  /* ---------- enquiry: ends with the form; the footer below has the same contacts */
+  .finale { padding-bottom: 32px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .gl-card, .gl-go, .gl-back, #relocate .rc-list .rc .rc-card { transition: none !important; }
+  }
 }
