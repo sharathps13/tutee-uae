@@ -18,6 +18,10 @@ export default {
   description: '<meta name="description" content="Already living in the UAE? Compare 92 CAA-licensed universities, school-certificate equivalency, family or university visa sponsorship, scholarships and fees in AED with Tutee Connect in Dubai.">',
   'chat-kb': '<script src="./assets/js/chat-kb-ae.js" defer="defer"></script>',
 
+  // ---------- link to the other version (menu and footer)
+  'switch-menu': 'Not in the UAE? <a href="./?region=in" rel="nofollow">See our India page</a>',
+  'switch-foot': 'Not in the UAE? <a href="./?region=in" rel="nofollow">See our India page</a>',
+
   // ---------- hero
   'hero-eyebrow': 'For UAE residents',
   'hero-sub': 'Already living in the UAE? Study at a CAA-licensed university without leaving home. We handle admissions, school-certificate equivalency, the right visa route and your career plan, guided by our Dubai office.',

@@ -7,6 +7,14 @@
 /* keeps the desktop gap between the contact cards, which a phone-only button now separates */
 .tcf-card + .mb-fold + .tcf-card { margin-top: 12px; }
 
+/* ---------- "See our UAE page" / "See our India page" in the menu and footer */
+.region-sw { margin: 0; color: #cbbda6; font: 500 15px/1.4 var(--sans); }
+.region-sw a { display: inline-flex; align-items: center; min-height: 44px; margin-left: 4px; color: #f6efe2; font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.region-sw a:hover { color: #e8c98a; }
+.region-sw--menu { position: relative; z-index: 1; margin: -16px 0 -14px; text-align: center; }
+.region-sw--foot { order: 1; margin: -12px 0; }
+.foot .legal > :last-child { order: 2; }
+
 /* ---------- the enquiry photo stays as it is; only its last strip, below the text, blends into the footer */
 .finale { padding-bottom: 120px; }
 .finale::after {
@@ -113,6 +121,17 @@
   #services .orb.is-live .orb-deck.is-prev .orb-card.is-on { animation: svcPrev .3s cubic-bezier(.2, .8, .2, 1) both; }
   @keyframes svcNext { from { opacity: 0; transform: translateX(60px); } to { opacity: 1; transform: none; } }
   @keyframes svcPrev { from { opacity: 0; transform: translateX(-60px); } to { opacity: 1; transform: none; } }
+
+  /* ---------- top universities: the section was capped at one screen, which squeezed the card on shorter phones */
+  #universities.top-uni > .wrap { max-height: none !important; }
+  .top-uni .top .top-stages { flex: none; }
+  .top-uni .top .top-stage { padding: 18px 18px 20px; }
+  .top-uni .top .top-stage .ts-cta.cta { align-self: flex-start !important; min-height: 46px; margin-top: 20px !important; }
+
+  /* ---------- lending partners: room above and below, and nothing cut by a fixed height */
+  .fx-belt { height: auto; margin-block: 14px 24px; padding: 18px 0 20px; }
+  .fx-belt .fx-k { flex-direction: column; gap: 3px; margin-bottom: 14px; font-size: 12px; line-height: 1.4; white-space: normal; }
+  .fx-belt .fx-k span:last-child { font-size: 14px; letter-spacing: 0; }
 
   /* ---------- questions: ask bar, its answer, then the common questions */
   #ask.ask { padding-block: 44px; background: #241a12; }
@@ -234,6 +253,7 @@
   .foot > .wrap .mb-fold { color: #f6efe2; border-bottom: 1px solid #d9b87833; }
   .foot .credits a, .foot .legal a { color: #d9b878; text-decoration: underline; text-underline-offset: 3px; }
   .foot .legal { font-size: 14px; }
+  .region-sw--foot { flex: 0 0 100%; order: -1; margin: 2px 0 8px; font-size: 16px; }
 
   /* ---------- choose your emirate: the whole photo, never cropped.
      --r is the photo's width divided by its height; update it if a photo changes. */

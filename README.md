@@ -15,7 +15,8 @@ other country get `index.html` as it is.
 - `netlify/edge-functions/region.mjs` reads the visitor's country from Netlify and swaps the copy.
 - `index.html` holds the India text between markers: `<!--r:hero-sub-->…<!--/r-->`. Keep the markers when editing.
 - `netlify/regions/ae.mjs` holds the UAE text for the same keys; `assets/js/chat-kb-ae.js` holds the UAE chat answers.
-- On the live site, `/?region=ae` and `/?region=in` show either version from anywhere. `serve.py` always shows the India version.
+- Visitors can switch version with the link in the menu and footer (`/?region=ae`, `/?region=in`). The choice is kept in the
+  `tc_region` cookie for 180 days and wins over their country, also when you use those addresses to check a version. `serve.py` always shows the India version.
 - Enquiries from the UAE version arrive with the lead source "UAE Landing Page (UAE resident version)".
 
 ## Phone layouts (December 2026)
@@ -23,7 +24,7 @@ other country get `index.html` as it is.
 At 760px and narrower, these sections of `index.html` use their own layouts: choose your emirate, world
 campuses, services, residence pathway, family residence, at a glance, questions and chat, enquiry, and footer. They come from `assets/css/mobile-sections.css`; `assets/js/mobile-sections.js`
 runs their behaviour. On wider screens that stylesheet only sets the
-footer colours; everything else there comes from `uae.css`. Things to keep in mind:
+footer colours, the blend above the footer and the version switch; everything else there comes from `uae.css`. Things to keep in mind:
 
 - Each emirate photo is shown uncropped using its width-to-height ratio (`--r`). Update it when a photo changes.
 - `.mb-only` elements show on phones only. The fact tiles repeat figures from the table below them, so update both.

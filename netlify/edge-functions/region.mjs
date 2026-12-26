@@ -9,7 +9,8 @@
  * and the UAE text for the same key is in ../regions/ae.mjs. A key with no UAE text
  * keeps the India text.
  *
- * To check a version from anywhere:  /?region=ae   or   /?region=in
+ * The visitor can switch with the link in the menu and footer:  /?region=ae   or   /?region=in
+ * That choice is kept in the tc_region cookie for 180 days and wins over their country.
  */
 import ae from '../regions/ae.mjs'
 
@@ -27,10 +28,15 @@ export function applyRegion(html, code) {
     .replace('<html lang="en">', `<html lang="en" data-region="${code.toLowerCase()}">`)
 }
 
+const VERSIONS = ['IN', 'AE']
+const known = (code) => (VERSIONS.includes((code || '').toUpperCase()) ? code.toUpperCase() : '')
+
 export default async function region(request, context) {
-  const forced = new URL(request.url).searchParams.get('region')
-  const code = (forced || context.geo?.country?.code || '').toUpperCase()
-  if (!REGIONS[code]) return undefined // carry on to the static page, untouched
+  const url = new URL(request.url)
+  const chosen = known(url.searchParams.get('region'))
+  const saved = known(/(?:^|;\s*)tc_region=(\w+)/.exec(request.headers.get('cookie') || '')?.[1])
+  const code = chosen || saved || (context.geo?.country?.code || '').toUpperCase()
+  if (!REGIONS[code] && !chosen) return undefined // carry on to the static page, untouched
 
   const response = await context.next()
   if (response.status !== 200 || !(response.headers.get('content-type') || '').includes('text/html')) return response
@@ -38,8 +44,12 @@ export default async function region(request, context) {
   const headers = new Headers(response.headers)
   // These describe the India file, not the page being sent.
   for (const name of ['etag', 'last-modified', 'content-length', 'content-encoding']) headers.delete(name)
-  // A shared cache must not hand the UAE page to someone elsewhere.
+  // A shared cache must not hand this page to someone elsewhere.
   headers.set('cache-control', 'private, max-age=0, must-revalidate')
+  if (chosen) {
+    const secure = url.protocol === 'https:' ? '; Secure' : ''
+    headers.append('set-cookie', `tc_region=${chosen.toLowerCase()}; Path=/; Max-Age=15552000; SameSite=Lax${secure}`)
+  }
   return new Response(applyRegion(await response.text(), code), { status: 200, headers })
 }
 

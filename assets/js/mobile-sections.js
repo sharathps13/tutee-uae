@@ -43,6 +43,13 @@
   window.addEventListener('hashchange', reveal)
   reveal()
 
+  // After switching version the choice is in a cookie, so the address can go back to normal.
+  if (/[?&]region=/.test(location.search) && document.cookie.indexOf('tc_region=') >= 0) {
+    var query = new URLSearchParams(location.search)
+    query.delete('region')
+    history.replaceState(history.state, '', location.pathname + (query.toString() ? '?' + query : '') + location.hash)
+  }
+
   var phone = window.matchMedia('(max-width: 760px)')
   var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
