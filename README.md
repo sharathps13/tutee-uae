@@ -21,6 +21,9 @@ other country get `index.html` as it is.
 
 ## Phone layouts (December 2026)
 
+The emirate, services, top universities, world campuses and student story boxes all move through one function, `slides()` in
+`assets/js/mobile-sections.js`: swipes, arrows and tabs share it. Wider screens keep the movement in `uae.js`.
+
 At 760px and narrower, these sections of `index.html` use their own layouts: choose your emirate, world
 campuses, services, residence pathway, family residence, at a glance, questions and chat, enquiry, and footer. They come from `assets/css/mobile-sections.css`; `assets/js/mobile-sections.js`
 runs their behaviour. On wider screens that stylesheet only sets the

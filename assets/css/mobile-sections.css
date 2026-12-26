@@ -112,21 +112,61 @@
   .glance-t th { font-size: 14px; letter-spacing: 0; text-transform: none; }
   .glance-t caption { font-size: 14px; }
 
-  /* ---------- services: the card follows a sideways swipe */
-  #services .orb-deck { touch-action: pan-y; }
+  /* ---------- swiping: the card that is leaving or waiting (see slides() in mobile-sections.js) */
+  .can-swipe { position: relative; box-sizing: border-box; touch-action: pan-y; }
+  .can-swipe .is-over { user-select: none; -webkit-user-select: none; }
+  .is-beside { position: absolute !important; z-index: 0; margin: 0 !important; pointer-events: none; }
+  #destinations, .why-band, #services, #universities, #testimonials { overflow-x: clip; }
+
+  /* emirates */
+  .js-ppm .pp-entry.is-beside { display: flex !important; flex-direction: column; border-radius: 16px; }
+  .js-ppm .pp-entry.is-cur, .js-ppm .pp-entry.is-beside { filter: none; isolation: isolate; box-shadow: 0 18px 30px #3b2f1829, 0 24px 50px -30px #3b2f1899; }
+  .js-ppm .pp-entry.turn-l, .js-ppm .pp-entry.turn-r { animation: none; }
+  .ppm-nav { transition: top .42s cubic-bezier(.22, .8, .24, 1); }
+  .ppm-count { transition: transform .42s cubic-bezier(.22, .8, .24, 1); }
+
+  /* world campuses: the list slides inside the board */
+  .wb-board { overflow: hidden; }
+  .wb-panel.is-beside { display: flex !important; }
+  .wb-board.has-slid .wb-panel.is-flip li { animation: none; }
+
+  /* services: card and wheel */
   #services .wrap { overflow: visible !important; } /* the section itself still clips at the screen edge */
-  #services .orb-card.is-drag { user-select: none; -webkit-user-select: none; }
-  #services .orb-card.is-back { transition: translate .25s ease-out, opacity .25s; }
-  #services .orb.is-live .orb-deck.is-next .orb-card.is-on { animation: svcNext .3s cubic-bezier(.2, .8, .2, 1) both; }
-  #services .orb.is-live .orb-deck.is-prev .orb-card.is-on { animation: svcPrev .3s cubic-bezier(.2, .8, .2, 1) both; }
-  @keyframes svcNext { from { opacity: 0; transform: translateX(60px); } to { opacity: 1; transform: none; } }
-  @keyframes svcPrev { from { opacity: 0; transform: translateX(-60px); } to { opacity: 1; transform: none; } }
+  .orb.is-live .orb-card.is-beside { display: flex !important; }
+  .orb.is-live .orb-deck.has-slid .orb-card.is-on { animation: none; }
+  #services .orb-dial:not(.is-instant) .orb-ring { transition: transform .5s cubic-bezier(.22, .8, .24, 1); }
+  #services .orb-dial:not(.is-instant) .orb-node { transition: transform .5s cubic-bezier(.22, .8, .24, 1), background-color .3s, border-color .3s, color .3s, box-shadow .3s; }
+  #services .orb-ring, #services .orb-node { will-change: transform; }
+  #services .orb-core.is-swap > * { animation: coreIn .32s ease-out both; }
+  #services .orb-nav { top: 6px; right: 8px; padding: 4px; border-radius: 999px; background: #fbf8f2; } /* covers the card labels sliding underneath */
+  @keyframes coreIn { from { opacity: .3; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+  /* student stories: each story is a card of its own, all as tall as the longest */
+  #testimonials .v-mark { display: none; }
+  .v-deck .v-stage { min-height: 0; padding: 0; background: none; box-shadow: none; border-radius: 0; align-items: stretch; align-content: stretch; }
+  .v-deck .v-stage .v-quote {
+    position: relative; z-index: 1; align-content: center; gap: 24px; min-height: 310px; margin: 0; padding: 44px 24px 32px; border-radius: 26px;
+    background: linear-gradient(160deg, #fbf8f2, #efe4d0); box-shadow: 0 24px 40px -26px #000c;
+  }
+  .v-deck .v-stage .v-quote:not([hidden]) { animation: none; }
+  .v-deck .v-stage .v-quote::before { content: "“"; position: absolute; top: -18px; left: 16px; font: 340 110px/1 var(--serif); color: #b98a4a; opacity: .85; pointer-events: none; }
+  .v-deck .v-stage .v-quote[hidden] { display: grid !important; visibility: hidden; }
+  .v-deck .v-stage .v-quote.is-beside { position: relative !important; z-index: 0; visibility: visible; }
+  .v-deck .v-stage .v-quote.is-over { z-index: 3; }
 
   /* ---------- top universities: the section was capped at one screen, which squeezed the card on shorter phones */
-  #universities.top-uni > .wrap { max-height: none !important; }
+  #universities.top-uni > .wrap { max-height: none !important; overflow: visible !important; }
   .top-uni .top .top-stages { flex: none; }
-  .top-uni .top .top-stage { padding: 18px 18px 20px; }
-  .top-uni .top .top-stage .ts-cta.cta { align-self: flex-start !important; min-height: 46px; margin-top: 20px !important; }
+  /* each university is a card of its own, all as tall as the tallest, with its own map */
+  .top-uni .top .top-stages { background: none; box-shadow: none; border-radius: 0; overflow: visible; }
+  .top-uni .top .top-stage { padding: 18px 18px 20px; border-radius: 22px; background: #1f160f radial-gradient(90% 70% at 100% 0, #d9b87829, #0000 60%); box-shadow: 0 30px 50px -34px #241a12cc; }
+  .top-uni .top .top-stage[hidden] { display: flex !important; visibility: hidden; }
+  .top-uni .top .top-stage.is-beside { position: relative !important; visibility: visible; }
+  .js .top-uni .top .top-stage.is-on > * { animation: none; }
+  .top-uni .top .ts-map--shared { display: none !important; }
+  .top-uni .top.has-shared-map .top-stage .ts-map { visibility: inherit; }
+  .top-uni .top .top-stage .ts-subj { margin-bottom: 20px !important; }
+  .top-uni .top .top-stage .ts-cta.cta { align-self: flex-start !important; min-height: 46px; margin-top: auto !important; }
 
   /* ---------- lending partners: room above and below, and nothing cut by a fixed height */
   .fx-belt { height: auto; margin-block: 14px 24px; padding: 18px 0 20px; }
@@ -257,11 +297,11 @@
 
   /* ---------- choose your emirate: the whole photo, never cropped.
      --r is the photo's width divided by its height; update it if a photo changes. */
-  .js-ppm #destinations .pp-pin { --r: 1.5; --phH: calc((100vw - 60px) / var(--r)); }
-  .js-ppm #destinations .pp-pin:has(#em-sharjah.is-cur) { --r: 1.773; }
-  .js-ppm #destinations .pp-pin:has(#em-ajman.is-cur) { --r: 2; }
-  .js-ppm #destinations .pp-pin:has(#em-uaq.is-cur) { --r: 1.5625; }
-  .js-ppm #destinations .pp-pin:has(#em-rak.is-cur) { --r: 1.3316; }
+  .js-ppm #destinations :is(.pp-pin, .pp-entry) { --r: 1.5; --phH: calc((100vw - 60px) / var(--r)); }
+  .js-ppm #destinations :is(.pp-pin:has(#em-sharjah.is-cur), #em-sharjah) { --r: 1.773; }
+  .js-ppm #destinations :is(.pp-pin:has(#em-ajman.is-cur), #em-ajman) { --r: 2; }
+  .js-ppm #destinations :is(.pp-pin:has(#em-uaq.is-cur), #em-uaq) { --r: 1.5625; }
+  .js-ppm #destinations :is(.pp-pin:has(#em-rak.is-cur), #em-rak) { --r: 1.3316; }
   .ppm-nav { top: calc(84px + var(--phH) / 2); }
   .ppm-count { transform: translateY(calc(var(--phH) / 2 - 24px)); }
 
