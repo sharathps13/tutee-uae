@@ -35,9 +35,13 @@ footer colours, the blend above the footer and the version switch; everything el
   (or `chat-kb-ae.js` for the UAE version) must match a question there word for word.
 - The service card swipe and the ask bar behaviour are in `mobile-sections.js`; the bar shows the latest answer only.
 
-- The navigation (floating top bar, drop-down menu, bottom bar) is in `assets/css/mobile-nav.css` and `assets/js/mobile-nav.js`,
-  also used by `universities.html` (no bottom bar there). The bottom bar shows between the opening screens and the enquiry form,
-  and replaces the round chat and WhatsApp buttons while it is on screen.
+## Navigation (December 2026)
+
+The top bar, its drop-down menu and the phone bottom bar are a copy of the ones on finlandtutee.netlify.app, on `index.html` and
+`universities.html` (no bottom bar there): `assets/css/site-nav.css` (colours in `:root`), `assets/js/site-nav.js`, and
+`assets/js/nav-light.js` for the light round the button. The older header rules in `uae.css` are overridden there.
+The bar is clear over the opening screens and white after them; on phones it is a rounded capsule. The bottom bar shows between
+the opening screens and the enquiry form, and replaces the round chat and WhatsApp buttons while it is on screen.
 
 ## October 2026 redesign of `index.html` ("After Hours")
 
