@@ -34,6 +34,14 @@
     draw()
   }
 
+  // Phones: the open chat holds the page still, which makes it report "top" to uae.js. Keep the bar white meanwhile.
+  var header = document.querySelector('.site-header')
+  if (header && bar && window.MutationObserver) {
+    new MutationObserver(function () {
+      if (root.classList.contains('ak-lock') && root.classList.contains('mbar-on') && !header.classList.contains('is-solid')) header.classList.add('is-solid')
+    }).observe(header, { attributes: true, attributeFilter: ['class'] })
+  }
+
   // Highlighted link: uae.js follows links that point at a whole section. This adds those that point inside one (Funding).
   var links = [].slice.call(document.querySelectorAll('.site-header [data-nav][href^="#"]'))
   if ('IntersectionObserver' in window) links.forEach(function (link) {
