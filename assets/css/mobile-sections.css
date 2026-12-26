@@ -141,6 +141,8 @@
   #services .orb-nav { top: 6px; right: 8px; padding: 4px; border-radius: 999px; background: #fbf8f2; } /* covers the card labels sliding underneath */
   @keyframes coreIn { from { opacity: .3; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 
+  @media (max-width: 350px) { #services .orb-code { display: none; } .wb-tabs { grid-template-columns: 1fr 1fr; } }
+
   /* student stories: each story is a card of its own, all as tall as the longest */
   #testimonials .v-mark { display: none; }
   .v-deck .v-stage { min-height: 0; padding: 0; background: none; box-shadow: none; border-radius: 0; align-items: stretch; align-content: stretch; }
