@@ -272,3 +272,12 @@ a.tcf-row:hover b, a.tcf-row:focus-visible b { color: var(--tcf-red); }
 .v-mono svg{z-index:1}
 .v-quote figcaption .v-cap-av{display:block;justify-self:center;width:104px;height:104px;margin:0 auto 10px}
 @media (max-width:640px){.v-quote figcaption .v-cap-av{width:88px;height:88px;margin-bottom:8px}}
+
+/* v182: the Ask Tutee button sits above the WhatsApp button, as the glowing round logo */
+.ak-fab{left:auto!important;right:calc(21px + env(safe-area-inset-right))!important;bottom:calc(92px + env(safe-area-inset-bottom));flex-direction:row-reverse}
+.ak-fab-av{box-sizing:border-box;background:radial-gradient(circle at 34% 28%,#fff 0%,#f3f8fd 45%,#dde9f5 100%);border:2px solid rgba(47,227,180,.8);box-shadow:0 0 0 5px rgba(47,227,180,.14),0 0 0 11px rgba(47,227,180,.07),0 0 24px -2px rgba(47,227,180,.6),0 12px 24px -12px rgba(0,0,0,.45)}
+.ak-fab-dot{display:none}
+.ak-fab-b{margin:0 10px 0 0;border-radius:18px 18px 4px 18px;transform-origin:100% 50%;transform:translate(12px) scale(.92)}
+.ak-fab:hover .ak-fab-b,.ak-fab:focus-visible .ak-fab-b,.ak-fab.is-open .ak-fab-b{transform:none}
+.ak-float{left:auto!important;right:16px!important;bottom:calc(164px + env(safe-area-inset-bottom));transform-origin:100% 100%}
+@media (max-width:600px){.ak-float{right:12px!important;bottom:calc(158px + env(safe-area-inset-bottom))}}

@@ -178,3 +178,23 @@ dialog.menu :focus-visible { outline: 2px solid var(--sn-blue); outline-offset: 
   dialog.menu, dialog.menu .inner, .mbar, .mbar-on .mbar, .nav-go, .nav-go svg, .site-header[data-header] .brand-chip, .site-header[data-header] .brand-chip::before,
   .site-header[data-header] .brand-chip .bc-mark, .site-header[data-header] .brand-chip .bc-full { transition: none !important; }
 }
+
+/* ---------- the red button also shows where the links fold into the menu (tablets and phones), as on wide screens */
+@media (max-width: 1140px) {
+  .site-header[data-header] .nav-go { display: inline-flex; margin-left: auto; }
+  .site-header[data-header] .bar, .site-header[data-header].is-solid .bar { gap: 10px; }
+}
+@media (max-width: 480px) {
+  .site-header[data-header] .bar, .site-header[data-header].is-solid .bar { gap: 8px; }
+  .site-header[data-header] .nav-go { padding: 8px 13px; gap: 6px; font-size: 13.5px; }
+}
+@media (max-width: 379px) {
+  .site-header[data-header] .nav-go { padding: 8px 12px; font-size: 13px; }
+  .site-header[data-header] .nav-go svg { display: none; }
+}
+.site-header[data-header] .menu-btn { flex: none; }
+@media (max-width: 340px) {
+  .site-header[data-header] .nav-go { padding: 8px 10px; font-size: 12px; }
+  .site-header[data-header].is-solid .brand-chip { width: 112px; }
+  .site-header[data-header] .brand-chip .bc-full { width: 90px; height: 37px; margin-left: 10px; }
+}
