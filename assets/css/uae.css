@@ -110,7 +110,7 @@
 .foot .tcf {
   --tcf-red: #d92b3a; --tcf-red-ink: #a51d3e; --tcf-pink: #fbe7ea; --tcf-line: #e6b5bb;
   --tcf-ink: #1c2430; --tcf-text: #4a5462; --tcf-muted: #8a939e; --tcf-rule: #dde3e8;
-  font-family: "Quicksand", system-ui, sans-serif; color: var(--tcf-ink);
+  font-family: var(--sans); color: var(--tcf-ink);
   background: linear-gradient(180deg, #f3f5f7, #eff2f5);
   padding: 30px 24px 44px; text-align: left; letter-spacing: 0;
   -webkit-font-smoothing: antialiased;
@@ -141,7 +141,7 @@
 /* column heads */
 .foot .tcf .tcf-h {
   display: flex; align-items: center; gap: 13px; margin: 0; padding-bottom: 12px; border-bottom: 1px solid var(--tcf-line);
-  font-family: "Quicksand", system-ui, sans-serif; font-size: 12.5px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--tcf-red-ink);
+  font-family: var(--sans); font-size: 12.5px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--tcf-red-ink);
 }
 .tcf-hi { width: 26px; height: 26px; border-radius: 7px; background: var(--tcf-pink); color: var(--tcf-red); display: grid; place-items: center; flex: none; }
 .tcf-hi svg { width: 14px !important; height: 14px !important; }
@@ -275,9 +275,20 @@ a.tcf-row:hover b, a.tcf-row:focus-visible b { color: var(--tcf-red); }
 
 /* v182: the Ask Tutee button sits above the WhatsApp button, as the glowing round logo */
 .ak-fab{left:auto!important;right:calc(21px + env(safe-area-inset-right))!important;bottom:calc(92px + env(safe-area-inset-bottom));flex-direction:row-reverse}
-.ak-fab-av{box-sizing:border-box;background:radial-gradient(circle at 34% 28%,#fff 0%,#f3f8fd 45%,#dde9f5 100%);border:2px solid rgba(47,227,180,.8);box-shadow:0 0 0 5px rgba(47,227,180,.14),0 0 0 11px rgba(47,227,180,.07),0 0 24px -2px rgba(47,227,180,.6),0 12px 24px -12px rgba(0,0,0,.45)}
+.ak-fab-av{box-sizing:border-box;background:radial-gradient(circle at 34% 28%,#fff 0%,#f3f8fd 45%,#dde9f5 100%);border:2px solid #c4142a;box-shadow:0 0 0 5px rgba(208,22,43,.14),0 0 0 11px rgba(208,22,43,.07),0 0 24px -2px rgba(208,22,43,.6),0 12px 24px -12px rgba(0,0,0,.45)}
 .ak-fab-dot{display:none}
 .ak-fab-b{margin:0 10px 0 0;border-radius:18px 18px 4px 18px;transform-origin:100% 50%;transform:translate(12px) scale(.92)}
 .ak-fab:hover .ak-fab-b,.ak-fab:focus-visible .ak-fab-b,.ak-fab.is-open .ak-fab-b{transform:none}
 .ak-float{left:auto!important;right:16px!important;bottom:calc(164px + env(safe-area-inset-bottom));transform-origin:100% 100%}
 @media (max-width:600px){.ak-float{right:12px!important;bottom:calc(158px + env(safe-area-inset-bottom))}}
+
+/* ===== v183 opening scenes follow the visible screen
+ svh is the screen with the phone browser bars showing. When the bars slide away the screen is taller,
+ so the stage has to follow (dvh) and the scroll track needs the taller unit (lvh) or the last scene is cut. */
+@supports (height: 100dvh) {
+  .js-hs .hs { height: 840lvh; }
+  .js-hs .hs-stage { height: var(--stage-h, 100dvh); }
+  .js-hs .hs-slide--seven { --sh: var(--stage-h, 100dvh); }
+}
+/* phones: keep the SCROLL cue clear of the round WhatsApp button */
+@media (max-width: 1000px) { .js-hs .hs-ui { right: calc(94px + env(safe-area-inset-right)); } }

@@ -36,4 +36,19 @@
   }, true);
   if (location.hash && location.hash.length > 1) go();
 
+  // Opening scenes (v183): the stage is 100dvh tall in uae.css. If a phone browser gets that wrong after its
+  // bars slide away, give the stage the real height so no strip shows below it. Skipped while typing or zoomed.
+  var stage = document.querySelector('.hs-stage');
+  var timer = 0;
+  function fit() {
+    var a = document.activeElement;
+    var vv = window.visualViewport;
+    if (!root.classList.contains('js-hs') || (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) || (vv && Math.abs(vv.scale - 1) > .01)) return;
+    root.style.removeProperty('--stage-h');
+    if (Math.abs(stage.offsetHeight - window.innerHeight) > 1) root.style.setProperty('--stage-h', window.innerHeight + 'px');
+  }
+  if (stage) {
+    window.addEventListener('resize', function () { clearTimeout(timer); timer = setTimeout(fit, 120); });
+    window.addEventListener('load', fit);
+  }
 })();

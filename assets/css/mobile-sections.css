@@ -37,7 +37,7 @@
   --tcf-ink: #f6efe2; --tcf-text: #cbbda6; --tcf-muted: #b5a58d; --tcf-rule: #d9b8782e;
   background: var(--espresso); font-family: var(--sans); /* solid, so the gold scroll line stays behind it */
 }
-.foot .tcf .tcf-h { font-family: var(--sans); }
+.foot .tcf .tcf-h { font: 500 20px/1.2 var(--serif); letter-spacing: -.01em; text-transform: none; }
 .tcf-logo { padding: 12px 18px; border-radius: 14px; background: #fbf8f2; }
 .tcf-logo img { margin: 0; }
 .tcf-hi--solid { color: #241a12; }
