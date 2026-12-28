@@ -1,15 +1,12 @@
-/* Navigation for index.html and universities.html: the bar at the top, its drop-down menu and, on phones,
-   the bar at the bottom (index.html only). A copy of the navigation on finlandtutee.netlify.app: same
+/* Navigation for index.html and universities.html: the bar at the top and its drop-down menu. A copy of the navigation on finlandtutee.netlify.app: same
    sizes and movement, in the page's own font. Change its colours in :root below.
    Loaded last: uae.css still styles the old header, partly with !important. Behaviour: assets/js/site-nav.js. */
 :root {
   --sn-ink: #0b1b2e; --sn-ink2: #26384f; --sn-muted: #5a6b80; --sn-line: #dbe4ef; --sn-ice: #f3f7fc; --sn-ice2: #f3ebdd; /* Dubai sand (was ice blue #e6eef8) */
   --sn-blue: #7a4f24; /* Dubai bronze (was navy #003580) */ --sn-glow: #2fe3b4; --sn-glow-rgb: 47, 227, 180; --sn-red: #7a0f14; --sn-red2: #9d1a20;
-  --sn-bar: linear-gradient(180deg, #0f2c5e, #081b3d); --sn-edge: rgba(143, 184, 255, .24);
   --sn-font: var(--sans);
   --sn-ease: cubic-bezier(.2, .7, .2, 1); --sn-morph: cubic-bezier(.65, 0, .35, 1);
 }
-.mbar { display: none; }
 
 /* links stop with the section right under the bar */
 @media (min-width: 761px) { html { scroll-padding-top: 67px; } }
@@ -91,7 +88,7 @@
 .site-header[data-header] .menu-btn svg { width: 15px; height: 12px; overflow: visible; }
 .site-header[data-header] .menu-btn path { stroke-width: 2.3; stroke-linecap: round; }
 .site-header[data-header] .menu-btn.tone-dark { color: #fff !important; background: rgba(255, 255, 255, .1) !important; border-color: rgba(255, 255, 255, .2) !important; }
-.site-header[data-header].is-solid .menu-btn { color: var(--sn-ink) !important; background: var(--sn-ice) !important; border-color: var(--sn-line) !important; }
+.site-header[data-header].is-solid .menu-btn { color: #241a12 !important; background: #f3ebdd !important; border-color: #e0cfb0 !important; }
 .site-header[data-header] :is(.brand, .menu-btn, .nav a, .nav-go):focus-visible { outline: 2px solid var(--sn-glow); outline-offset: 3px; }
 @media (max-width: 1140px) { .site-header .nav-go { display: none; } }
 @media (max-width: 900px), (hover: none) { .site-header[data-header].is-solid { background: rgba(255, 255, 255, .97) !important; } }
@@ -107,19 +104,20 @@ html:has(.ak-float:not([hidden])) .nav-progress { opacity: 0; }
 /* ---------- menu: drops down from the top over the dimmed page */
 html:has(dialog.menu[open]) { overflow: hidden; }
 dialog.menu {
+  --sn-ink: #241a12; --sn-muted: #6b5a47; --sn-ice: #f3ebdd; --sn-ice2: #e6d5b8; /* the page's espresso and sand */
   position: fixed; inset: 0; z-index: 95; width: 100%; max-width: none; height: 100%; max-height: none; overflow: hidden; font-family: var(--sn-font);
-  background: rgba(6, 22, 49, 0) !important; animation: none; pointer-events: none;
+  background: rgba(36, 26, 18, 0) !important; animation: none; pointer-events: none;
   transition: background-color .3s, -webkit-backdrop-filter .3s, backdrop-filter .3s, display .4s allow-discrete, overlay .4s allow-discrete;
 }
-dialog.menu[open] { background: rgba(6, 22, 49, .55) !important; -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); animation: none; pointer-events: auto; }
+dialog.menu[open] { background: rgba(36, 26, 18, .6) !important; -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); animation: none; pointer-events: auto; }
 dialog.menu .inner {
   display: block; box-sizing: border-box; min-height: 0; max-height: 100dvh; padding: 16px clamp(16px, 4vw, 32px) 24px; overflow-y: auto; overscroll-behavior: contain;
-  border-radius: 0 0 24px 24px; background: #fff !important; color: var(--sn-ink); box-shadow: 0 30px 60px -20px rgba(6, 22, 49, .35);
+  border-radius: 0 0 24px 24px; background: #fbf8f2 !important; color: var(--sn-ink); box-shadow: 0 30px 60px -20px rgba(36, 26, 18, .45); outline: none !important;
   transform: translateY(-105%); transition: transform .4s var(--sn-ease);
 }
 dialog.menu[open] .inner { transform: none; }
 @starting-style {
-  dialog.menu[open] { background: rgba(6, 22, 49, 0) !important; }
+  dialog.menu[open] { background: rgba(36, 26, 18, 0) !important; }
   dialog.menu[open] .inner { transform: translateY(-105%); }
 }
 dialog.menu .inner::after { display: none; }
@@ -130,11 +128,11 @@ dialog.menu .icon-btn { display: grid; place-items: center; width: 44px; height:
 dialog.menu nav { display: grid; gap: 4px; margin: 0 0 18px !important; }
 dialog.menu nav a {
   display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px; box-sizing: border-box; border: 0; border-radius: 12px;
-  background: var(--sn-ice); color: var(--sn-ink) !important; font: 700 16px/25.6px var(--sn-font); text-decoration: none; animation: none !important;
+  background: var(--sn-ice); color: var(--sn-ink) !important; font: 500 19px/25.6px var(--serif); letter-spacing: -.005em; text-decoration: none; animation: none !important;
 }
 dialog.menu nav a::before { display: none; }
 dialog.menu nav a::after {
-  content: ""; flex: none; width: 7px; height: 7px; margin: 0 4px 0 auto; border: solid; border-width: 2px 2px 0 0; color: inherit; opacity: 1; transform: rotate(45deg) !important;
+  content: ""; flex: none; width: 7px; height: 7px; margin: 0 4px 0 auto; border: solid; border-width: 2px 2px 0 0; color: var(--sn-blue); opacity: 1; transform: rotate(45deg) !important;
 }
 dialog.menu nav a:active, dialog.menu nav a[aria-current] { background: var(--sn-ice2); color: var(--sn-ink) !important; }
 dialog.menu .nav-go { display: flex; min-height: 48px; padding: 12px 22px; font-size: 15px; }
@@ -145,34 +143,9 @@ dialog.menu :focus-visible { outline: 2px solid var(--sn-blue); outline-offset: 
 @media (max-width: 760px) {
   /* ---------- phones: the same top bar as on computers, edge to edge */
   .site-header[data-header] .bar, .site-header[data-header].is-solid .bar { flex: 1; width: auto !important; max-width: none !important; margin: 0 16px !important; }
-
-  /* ---------- phones: bottom bar, from the end of the opening screens until the enquiry form */
-  .mbar {
-    position: fixed; left: 10px; right: 10px; bottom: calc(10px + env(safe-area-inset-bottom)); z-index: 79; box-sizing: border-box;
-    display: flex; align-items: center; gap: 4px; padding: 6px; border: 1px solid var(--sn-edge); border-radius: 22px;
-    background: var(--sn-bar); box-shadow: 0 18px 36px -14px rgba(4, 16, 42, .8); font-family: var(--sn-font);
-    transform: translateY(calc(100% + 30px)); visibility: hidden; transition: transform .35s var(--sn-ease), visibility 0s .35s;
-  }
-  .mbar-on .mbar { transform: none; visibility: visible; transition: transform .35s var(--sn-ease), visibility 0s; }
-  .mbar__item {
-    flex: 0 0 74px; min-height: 50px; padding: 0; display: grid; justify-items: center; align-content: center; gap: 2px; border: 0; border-radius: 16px;
-    background: none; color: #eaf1fb; font: 700 12.5px/1.15 var(--sn-font); text-decoration: none; cursor: pointer;
-  }
-  .mbar__item:active { background: rgba(255, 255, 255, .12); }
-  .mbar__ico { display: grid; place-items: center; width: 26px; height: 26px; color: #4be08a; }
-  .mbar__ico img { width: 26px; height: 26px; padding: 2px; box-sizing: border-box; object-fit: contain; border-radius: 50%; background: #fff; box-shadow: 0 0 0 1.5px #d8243a; }
-  .mbar .nav-go { flex: 1; min-width: 0; min-height: 50px; padding: 8px 10px; border-radius: 16px; font-size: 15.5px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .18); }
-  .mbar :focus-visible { outline: 2px solid var(--sn-glow); outline-offset: -2px; }
-  /* the bar holds both of these */
-  .mbar-on .ak-fab, .mbar-on .wa { opacity: 0 !important; visibility: hidden; pointer-events: none; }
-}
-@media (max-width: 379px) {
-  .mbar__item { flex-basis: 66px; }
-  .mbar .nav-go { font-size: 14.5px; }
-  .mbar .nav-go svg { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
-  dialog.menu, dialog.menu .inner, .mbar, .mbar-on .mbar, .nav-go, .nav-go svg, .site-header[data-header] .brand-chip, .site-header[data-header] .brand-chip::before,
+  dialog.menu, dialog.menu .inner, .nav-go, .nav-go svg, .site-header[data-header] .brand-chip, .site-header[data-header] .brand-chip::before,
   .site-header[data-header] .brand-chip .bc-mark, .site-header[data-header] .brand-chip .bc-full { transition: none !important; }
 }
 

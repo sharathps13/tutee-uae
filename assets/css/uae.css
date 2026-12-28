@@ -292,3 +292,8 @@ a.tcf-row:hover b, a.tcf-row:focus-visible b { color: var(--tcf-red); }
 }
 /* phones: keep the SCROLL cue clear of the round WhatsApp button */
 @media (max-width: 1000px) { .js-hs .hs-ui { right: calc(94px + env(safe-area-inset-right)); } }
+
+/* v185: the open chat stops below the top bar, so its title is never covered */
+.ak-float .ak-box{height:min(560px,100svh - 240px - env(safe-area-inset-bottom))}
+/* phones: the open chat covers the two round buttons (it has its own close button), for more room to read */
+@media (max-width:600px){.ak-float{bottom:calc(12px + env(safe-area-inset-bottom))}.ak-float .ak-box{height:min(620px,100svh - 88px - env(safe-area-inset-bottom))}}
