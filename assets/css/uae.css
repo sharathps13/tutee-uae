@@ -266,3 +266,9 @@ a.tcf-row:hover b, a.tcf-row:focus-visible b { color: var(--tcf-red); }
 /* v178: below-the-fold background photos load after the page (see perf.js) */
 .js:not(.ld-bg) .sv-slat:before,.js:not(.ld-bg) .gc-sky--img,.js:not(.ld-bg) .fam2 .fam-year{background-image:none!important}
 .js-hs:not(.ld-bg) .hs-slide--city .hs-img img,.js-hs:not(.ld-bg) .win-frame{display:none!important}
+
+/* v179: illustrated reviewer avatars */
+.v-mono .v-av{position:absolute;z-index:0;max-width:none;width:52.4px;height:52.4px;left:-4.2px;top:-9.6px;clip-path:circle(38.2% at 50% 60.4%);pointer-events:none}
+.v-mono svg{z-index:1}
+.v-quote figcaption .v-cap-av{display:block;justify-self:center;width:72px;height:72px;margin:0 auto 8px}
+@media (max-width:640px){.v-quote figcaption .v-cap-av{width:60px;height:60px;margin-bottom:6px}}
