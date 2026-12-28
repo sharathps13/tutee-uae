@@ -6,8 +6,8 @@
   font-family: Quicksand; font-style: normal; font-weight: 300 700; font-display: swap; src: url(../fonts/quicksand-latin.woff2) format("woff2");
 }
 :root {
-  --sn-ink: #0b1b2e; --sn-ink2: #26384f; --sn-muted: #5a6b80; --sn-line: #dbe4ef; --sn-ice: #f3f7fc; --sn-ice2: #e6eef8;
-  --sn-blue: #003580; --sn-glow: #2fe3b4; --sn-glow-rgb: 47, 227, 180; --sn-red: #7a0f14; --sn-red2: #9d1a20;
+  --sn-ink: #0b1b2e; --sn-ink2: #26384f; --sn-muted: #5a6b80; --sn-line: #dbe4ef; --sn-ice: #f3f7fc; --sn-ice2: #f3ebdd; /* Dubai sand (was ice blue #e6eef8) */
+  --sn-blue: #7a4f24; /* Dubai bronze (was navy #003580) */ --sn-glow: #2fe3b4; --sn-glow-rgb: 47, 227, 180; --sn-red: #7a0f14; --sn-red2: #9d1a20;
   --sn-bar: linear-gradient(180deg, #0f2c5e, #081b3d); --sn-edge: rgba(143, 184, 255, .24);
   --sn-font: Quicksand, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --sn-ease: cubic-bezier(.2, .7, .2, 1); --sn-morph: cubic-bezier(.65, 0, .35, 1);
@@ -68,7 +68,7 @@
 .site-header[data-header].is-solid .nav a[data-nav] { color: var(--sn-ink2) !important; }
 .site-header[data-header].is-solid .nav a[data-nav]:is([aria-current="true"], [aria-current="page"]) { color: var(--sn-blue) !important; background: var(--sn-ice2); }
 @media (hover: hover) {
-  .site-header[data-header] .nav a[data-nav]:hover { background: rgba(11, 27, 46, .1); }
+  .site-header[data-header] .nav a[data-nav]:hover { background: rgba(36, 26, 18, .1); }
   .site-header[data-header] .nav a[data-nav].tone-dark:hover { color: #fff !important; background: rgba(255, 255, 255, .1); }
   .site-header[data-header].is-solid .nav a[data-nav]:hover { color: var(--sn-blue) !important; background: var(--sn-ice2); }
 }
@@ -101,7 +101,7 @@
 
 /* how far down the page you are */
 .nav-progress {
-  position: absolute; left: 0; right: 0; top: 0; height: 3px; background: linear-gradient(90deg, var(--sn-blue), var(--sn-glow)); transform: scaleX(0); transform-origin: 0 50%; pointer-events: none;
+  position: absolute; left: 0; right: 0; top: 0; height: 3px; background: linear-gradient(90deg, #a3111f, #d9b878); transform: scaleX(0); transform-origin: 0 50%; pointer-events: none;
 }
 @supports (animation-timeline: scroll()) { .nav-progress { animation: sn-progress linear both; animation-timeline: scroll(root); } }
 @keyframes sn-progress { to { transform: scaleX(1); } }
