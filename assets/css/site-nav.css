@@ -91,7 +91,9 @@
 .site-header[data-header] .menu-btn path { stroke-width: 2.3; stroke-linecap: round; }
 .site-header[data-header] .menu-btn.tone-dark { color: #fff !important; background: rgba(255, 255, 255, .1) !important; border-color: rgba(255, 255, 255, .2) !important; }
 .site-header[data-header].is-solid .menu-btn { color: #241a12 !important; background: #f3ebdd !important; border-color: #e0cfb0 !important; }
-.site-header[data-header] :is(.brand, .menu-btn, .nav a, .nav-go):focus-visible { outline: 2px solid var(--sn-glow); outline-offset: 3px; }
+/* focus ring only for people using the Tab key (html.kb, set by site-nav.js): phones also show it after a tap */
+.site-header[data-header] :is(.brand, .menu-btn, .nav a, .nav-go):focus-visible { outline: none; }
+.kb .site-header[data-header] :is(.brand, .menu-btn, .nav a, .nav-go):focus-visible { outline: 2px solid var(--sn-blue); outline-offset: 3px; }
 @media (max-width: 1140px) { .site-header .nav-go { display: none; } }
 @media (max-width: 900px), (hover: none) { .site-header[data-header].is-solid { background: rgba(255, 255, 255, .97) !important; } }
 
@@ -140,7 +142,8 @@ dialog.menu nav a:active, dialog.menu nav a[aria-current] { background: var(--sn
 dialog.menu .nav-go { display: flex; min-height: 48px; padding: 12px 22px; font-size: 15px; }
 dialog.menu .region-sw--menu { margin: 14px 0 0; color: var(--sn-muted); font: 500 14.5px/1.6 var(--sn-font); }
 dialog.menu .region-sw a { color: var(--sn-blue); text-decoration-thickness: 1px; text-underline-offset: 3px; }
-dialog.menu :focus-visible { outline: 2px solid var(--sn-blue); outline-offset: 2px; }
+dialog.menu :focus-visible { outline: none; }
+.kb dialog.menu :focus-visible { outline: 2px solid var(--sn-blue); outline-offset: 2px; }
 
 @media (max-width: 760px) {
   /* ---------- phones: the same top bar as on computers, edge to edge */

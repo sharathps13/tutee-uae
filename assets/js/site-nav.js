@@ -4,6 +4,10 @@
   var root = document.documentElement
   var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
+  // Focus rings in the header and menu are for the Tab key only, not after a tap or click.
+  document.addEventListener('keydown', function (e) { if (e.key === 'Tab') root.classList.add('kb') }, true)
+  document.addEventListener('pointerdown', function () { root.classList.remove('kb') }, true)
+
   // Menu: a tap on the dimmed page closes it.
   var menu = document.getElementById('menu')
   if (menu) menu.addEventListener('click', function (e) { if (e.target === menu) menu.close() })
