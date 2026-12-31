@@ -297,3 +297,20 @@ a.tcf-row:hover b, a.tcf-row:focus-visible b { color: var(--tcf-red); }
 .ak-float .ak-box{height:min(560px,100svh - 240px - env(safe-area-inset-bottom))}
 /* phones: the open chat covers the two round buttons (it has its own close button), for more room to read */
 @media (max-width:600px){.ak-float{bottom:calc(12px + env(safe-area-inset-bottom))}.ak-float .ak-box{height:min(620px,100svh - 88px - env(safe-area-inset-bottom))}}
+
+/* v189: no box behind the form fields. Browsers paint saved details (autofill) on a pale blue box that cannot be
+   recoloured directly, so it is clipped to the letters; the letters keep the card's own colour. */
+.gc-in:-webkit-autofill,.gc-in:-webkit-autofill:hover,.gc-in:-webkit-autofill:focus{-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:#2a1a08;caret-color:#2a1a08;box-shadow:none;transition:background-color 1s linear 999999s,color 1s linear 999999s}
+.gc-in:autofill{-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:#2a1a08;caret-color:#2a1a08;box-shadow:none;transition:background-color 1s linear 999999s,color 1s linear 999999s}
+.gc-in:-webkit-autofill:focus-visible{box-shadow:0 2px #2a1a08}
+input.gc-in:focus{background-color:transparent}
+
+/* v190: the form card no longer follows the mouse (moving it made the browser redraw the text softly). It lies
+   flat, with no scaling, as soon as the pointer or the keyboard is on it, so the text stays sharp. */
+.gc-stage:is(:hover,:focus-within,.is-hold) .gc:not(.is-flip){transform:none}
+.gc-form .gc{transition-duration:.35s}
+.gc-form .gc-shine{transition:none}
+/* names appear as they are typed, not in capitals */
+.gc-f--name .gc-in,.gc-f--name .gc-in::placeholder{text-transform:none;letter-spacing:0}
+/* the chosen dropdown keeps only its underline, no box */
+.pk--card.is-open .pk-btn,.pk--card .pk-btn:focus-visible{background:0 0;outline:none}
