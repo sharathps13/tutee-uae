@@ -314,3 +314,192 @@ input.gc-in:focus{background-color:transparent}
 .gc-f--name .gc-in,.gc-f--name .gc-in::placeholder{text-transform:none;letter-spacing:0}
 /* the chosen dropdown keeps only its underline, no box */
 .pk--card.is-open .pk-btn,.pk--card .pk-btn:focus-visible{background:0 0;outline:none}
+
+/* v191: top universities as a flight map, computers only (assets/js/top-map.js). Below 1101px the list and cards stay. */
+.tm { display: none; }
+@media (min-width: 1101px) {
+  .top.has-map { display: block !important; }
+  .top.has-map > .top-stages, .top.has-map .top-list, .top.has-map .top-swipe, .top.has-map .sw-dots { display: none !important; }
+  .tm { display: block; }
+  .tm-stage { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(400px, 40%) minmax(0, 1fr); align-items: center; }
+  .tm-list { position: relative; z-index: 2; list-style: none; margin: 0; padding: 0; display: grid; grid-template-rows: repeat(6, 65px); }
+  .tm-list li { display: grid; margin: 0; padding: 0; }
+  .tm-row { display: grid; grid-template-columns: minmax(0, 1fr) 40px; align-items: center; gap: 14px; width: 100%; padding: 3px 0; border: 0; background: none; color: #2a2118; font-family: inherit; text-align: right; cursor: pointer; transition: opacity .25s; }
+  .tm-list--r .tm-row { grid-template-columns: 40px minmax(0, 1fr); text-align: left; }
+  .tm-row b { display: block; font: 500 clamp(15.5px, 1.15vw, 17.5px)/1.2 var(--serif); transition: color .2s; }
+  .tm-em { display: block; margin-top: 3px; font-size: 12.5px; line-height: 1.2; font-weight: 600; color: #7d6244; }
+  .tm-row i { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; font: 340 25px/1 var(--serif); color: #a07a4c; transition: background-color .25s, color .25s; }
+  .tm-row.is-cur i { background: #241a12; color: #e8c98a; font-size: 19px; }
+  .tm-row.is-cur b { color: #7a4f24; }
+  .tm-row.is-dim { opacity: .38; }
+  .tm-row:focus-visible { outline: 2px solid #7a4f24; outline-offset: -3px; border-radius: 12px; }
+  .tm-map { position: relative; padding: 0 2%; }
+  .tm-map svg { display: block; width: 100%; height: auto; overflow: visible; --map-land: #eadcc2; --map-line: #fbf8f2; }
+  .tm-air { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+  .tm-air path { fill: none; stroke: #7a4f24; stroke-opacity: .42; stroke-width: 1.2; stroke-dasharray: 2 5; }
+  .tm-air .tm-live { stroke: #a3111f; stroke-opacity: 1; stroke-width: 2; }
+  .tm-air .tm-plane { fill: #a3111f; stroke: none; }
+  .tm-city { position: absolute; z-index: 3; display: grid; place-items: center; width: 26px; height: 26px; margin: -13px 0 0 -13px; padding: 0; border: 0; background: none; cursor: pointer; }
+  .tm-city::before { content: ""; width: 11px; height: 11px; border-radius: 50%; background: #7a4f24; box-shadow: 0 0 0 3px #fbf8f2; transition: background-color .25s, transform .25s; }
+  .tm-city span { position: absolute; padding: 5px 11px; border-radius: 999px; background: #241a12; color: #f6efe2; font: 600 12.5px/1.2 var(--sans); white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity .2s; }
+  .tm-city--s span { top: 28px; } .tm-city--n span { bottom: 28px; } .tm-city--w span { right: 28px; }
+  .tm-city.is-on { z-index: 4; } .tm-city.is-on::before { background: #a3111f; transform: scale(1.35); } .tm-city.is-on span { opacity: 1; }
+  .tm-city:focus-visible { outline: 2px solid #7a4f24; border-radius: 50%; }
+  .tm-bar { box-sizing: border-box; display: grid; grid-template-columns: auto minmax(0, 1.15fr) minmax(0, 1fr) auto; align-items: center; gap: 28px; min-height: 114px; margin-top: 12px; padding: 13px 26px 13px 30px; border-radius: 22px; background: #1f160f radial-gradient(60% 140% at 100% 0, #d9b87829, #0000 60%); color: #f6efe2; box-shadow: 0 30px 60px -34px #241a12b3; }
+  .tm-rank { min-width: 112px; margin: 0; font: 300 72px/.9 var(--serif); letter-spacing: -.04em; color: #f6efe2; }
+  .tm-rank small { margin-right: .06em; font-size: .42em; vertical-align: .85em; color: #d9b878; }
+  .tm-who h3 { margin: 0; font: 400 26px/1.12 var(--serif); letter-spacing: -.01em; color: #f6efe2; }
+  .tm-who p { margin: 5px 0 0; font-size: 14px; color: #cbbda6; }
+  .tm-sub ul { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; }
+  .tm-sub li { border: 1px solid #d9b87859; border-radius: 999px; padding: 5px 11px; font-size: 12.5px; line-height: 1.2; color: #f1e6d2; white-space: nowrap; }
+  .tm-who > *, .tm-sub > * { animation: tmIn .45s cubic-bezier(.2, .8, .2, 1) both; } .tm-sub > * { animation-delay: .08s; }
+  .tm-bar .btn { margin: 0 !important; align-self: center !important; }
+  /* directory button on the left, shortlist link and emirates on the right */
+  .top.has-map .top-foot { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); grid-template-areas: "all short" "all ems"; gap: 10px 28px; align-items: center; margin-top: 16px; }
+  .top.has-map .top-all { grid-area: all; padding: 14px 76px 14px 22px; }
+  .top.has-map .top-all .ta-t { font-size: clamp(19px, 1.6vw, 23px); white-space: nowrap; }
+  .top.has-map .top-short { grid-area: short; margin: 0; }
+  .top.has-map .top-ems { grid-area: ems; }
+  .top.has-map .top-em { padding: 6px 10px; white-space: nowrap; }
+  .top-uni .uni-source { max-width: 150ch; }
+}
+@media (min-width: 1101px) and (max-width: 1300px) { .tm-who h3 { font-size: 22px; } .tm-rank { min-width: 96px; font-size: 62px; } .tm-bar { gap: 20px; min-height: 120px; } }
+@media (min-width: 1101px) and (max-width: 1240px) { .top.has-map .top-ems { flex-wrap: wrap !important; justify-content: flex-start !important; } }
+@keyframes tmIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .tm *, .tm *::before { animation: none !important; transition: none !important; } }
+
+/* v192: on computers the section is exactly one screen tall. The map takes the height that is left, so everything fits
+   from small laptops to large monitors. The 72px at the top is where the header bar shows after a menu click. */
+@media (min-width: 1101px) {
+  .top-uni:has(.has-map) { box-sizing: border-box; display: block; height: 100svh; min-height: 580px; padding: 72px 0 clamp(12px, 2.6svh, 30px); scroll-margin-top: -67px; }
+  .top-uni:has(.has-map) > .wrap { box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; height: 100%; }
+  .top-uni:has(.has-map) .uni-head { flex: none; margin-bottom: clamp(8px, 2.4svh, 26px); }
+  .top.has-map { display: flex !important; flex-direction: column; gap: 0; flex: 0 1 800px; min-height: 0; }
+  .top.has-map .tm { display: flex; flex-direction: column; flex: 1 1 0; min-height: 0; }
+  .top.has-map .top-side { flex: none; display: block; }
+  .tm-stage { flex: 1 1 0; min-height: 0; container-type: size; align-items: stretch; grid-template-rows: minmax(0, 1fr); }
+  .tm-list { min-height: 0; grid-template-rows: repeat(6, minmax(0, 1fr)); }
+  .tm-list li { min-height: 0; align-items: center; }
+  .tm-map { display: grid; place-items: center; min-height: 0; }
+  .tm-map svg { width: min(100%, 130cqh); aspect-ratio: 600 / 460; }
+  .tm-bar { flex: none; margin-top: clamp(8px, 1.9svh, 22px); }
+  .top.has-map .top-foot { margin-top: clamp(10px, 2.2svh, 26px); }
+  .top-uni:has(.has-map) .uni-source { flex: none; max-width: none; margin-top: clamp(6px, 1.4svh, 14px); font-size: 11px; line-height: 1.4; }
+}
+@media (min-width: 1101px) and (max-height: 800px) {
+  .top-uni:has(.has-map) .uni-head .display { font-size: clamp(38px, 6.6svh, 52px); }
+  .top-uni:has(.has-map) .uni-head { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); }
+  .top-uni:has(.has-map) .uni-head .lede { max-width: 72ch; font-size: 14px; line-height: 1.5; }
+  .tm-stage { grid-template-columns: minmax(0, 1fr) minmax(330px, 34%) minmax(0, 1fr); }
+  .tm-row { padding: 0; }
+  .tm-row b { font-size: 15px; line-height: 1.15; }
+  .tm-em { margin-top: 1px; font-size: 12px; }
+  .tm-row i { width: 34px; height: 34px; margin: 0 3px; font-size: 22px; }
+  .tm-row.is-cur i { font-size: 16px; }
+  .tm-bar { min-height: 84px; padding-block: 9px; }
+  .tm-rank { min-width: 88px; font-size: 52px; }
+  .tm-who h3 { font-size: 22px; }
+  .tm-who p { margin-top: 3px; font-size: 13px; }
+  .tm-sub li { padding: 4px 10px; font-size: 12px; }
+  .tm-bar .btn { min-height: 44px; }
+  .top.has-map .top-foot { gap: 7px 28px; }
+  .top.has-map .top-all { padding-block: 9px; }
+  .top.has-map .top-all .ta-go { width: 40px; height: 40px; margin-top: -20px; }
+  .top.has-map .top-em { padding-block: 4px; }
+}
+/* where the round Ask Tutee and WhatsApp buttons reach the content, the emirates stop short of them */
+@media (min-width: 1101px) and (max-width: 1480px) { .top.has-map .top-foot { grid-template-columns: minmax(0, 4.2fr) minmax(0, 8.8fr); gap: 7px 24px; padding-right: 64px; } .top.has-map .top-ems { gap: 5px; } .top.has-map .top-all { padding-left: 18px; padding-right: 62px; } .top.has-map .top-all .ta-go { width: 38px; height: 38px; right: 14px; margin-top: -19px; } .top.has-map .top-all .ta-t { font-size: 18.5px; } }
+@media (min-width: 1101px) and (max-width: 1300px) and (max-height: 690px) { .tm-stage { grid-template-columns: minmax(0, 1fr) minmax(280px, 27%) minmax(0, 1fr); } }
+@media (min-width: 1101px) and (max-width: 1200px) { .top-uni:has(.has-map) { min-height: 760px; } .top.has-map .top-all .ta-t { font-size: 17px; white-space: normal; } }
+
+/* v193: university directory as a departures board, computers only. Same markup, filters and details window as before;
+   data-code (universities.html) and data-rank (uae.js) supply the emirate codes and QS positions. */
+.db-head { display: none; }
+@media (min-width: 1101px) {
+  [data-page=directory] .dir-body { padding-top: 40px; }
+  [data-page=directory] .dir-grid { display: block; }
+  [data-page=directory] .dir-map { position: static; display: grid; grid-template-columns: 148px minmax(0, 1fr); gap: 8px; padding: 0; border: 0; background: none; }
+  [data-page=directory] .dir-map-k, [data-page=directory] .dm-wrap, [data-page=directory] .dm-bar { display: none; }
+  [data-page=directory] .dm-list { grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; margin: 0; }
+  [data-page=directory] .dm-list li { display: grid; }
+  [data-page=directory] .dm-row, [data-page=directory] .dm-all { box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: 1fr auto; gap: 0; align-items: start; width: auto; height: 86px; margin: 0; padding: 12px 14px; border: 1px solid #7a4f2433; border-radius: 16px; background: #fff; text-align: left; transition: background-color .2s, color .2s; }
+  [data-page=directory] .dm-row::before { content: attr(data-code); font: 400 27px/1 var(--serif); letter-spacing: -.01em; color: #7a4f24; }
+  [data-page=directory] .dm-row b, [data-page=directory] .dm-all b { grid-column: 2; grid-row: 1; font: 500 17px/1.5 var(--serif); color: #7a4f24; }
+  [data-page=directory] .dm-name { grid-column: 1 / -1; grid-row: 2; font-size: 13px; line-height: 1.2; white-space: nowrap; }
+  [data-page=directory] .dm-all { order: -1; grid-template-rows: 1fr; align-items: end; font-size: 14px; line-height: 1.2; }
+  [data-page=directory] .dm-all b { align-self: start; }
+  [data-page=directory] :is(.dm-row, .dm-all):not([aria-pressed=true]):is(:hover, .is-hot) { background: #f3ebdd; }
+  [data-page=directory] :is(.dm-row, .dm-all)[aria-pressed=true] { background: #241a12; border-color: #241a12; color: #f6efe2; }
+  [data-page=directory] :is(.dm-row, .dm-all)[aria-pressed=true] b, [data-page=directory] .dm-row[aria-pressed=true]::before { color: #e8c98a; }
+  [data-page=directory] :is(.dm-row, .dm-all):focus-visible { outline: 2px solid #7a4f24; outline-offset: 2px; }
+  [data-page=directory] .finder-status { margin: 18px 2px 12px; }
+
+  [data-page=directory] .db-head, [data-page=directory] .uni-card { display: grid; grid-template-columns: 62px minmax(0, 1.5fr) minmax(0, .82fr) minmax(0, .9fr) minmax(0, 1.5fr) 34px; column-gap: 20px; align-items: center; }
+  [data-page=directory] .db-head { padding: 16px 28px 12px; border-radius: 22px 22px 0 0; background: #1f160f; color: #cbbda6; font-size: 12.5px; font-weight: 600; }
+  [data-page=directory] .uni-grid { display: block; padding: 0 0 10px; border-radius: 0 0 22px 22px; background: #1f160f; box-shadow: 0 40px 70px -44px #241a12b3; }
+  [data-page=directory] .uni-grid > li { border-top: 1px solid #d9b87826; }
+  [data-page=directory] .uni-card, [data-page=directory] .uni-card:hover { min-height: 60px; padding: 6px 28px; border: 0; border-radius: 0; background: none; color: #f6efe2; box-shadow: none; transform: none; transition: background-color .2s; }
+  [data-page=directory] .uni-card:hover { background: #33261a; }
+  [data-page=directory] .uni-card::before { content: ""; order: 1; width: 7px; height: 7px; margin-left: 5px; border-radius: 50%; background: #d9b87866; }
+  [data-page=directory] .uni-card[data-rank]::before { content: attr(data-rank); width: auto; height: auto; margin: 0; border-radius: 0; background: none; font: 340 25px/1 var(--serif); color: #e8c98a; }
+  [data-page=directory] .uni-card .top { display: contents; }
+  [data-page=directory] .uni-card .rank { display: none; }
+  [data-page=directory] .uni-card .name { order: 2; padding: 0; font-size: 19px; line-height: 1.2; color: #f6efe2; transition: color .2s; }
+  [data-page=directory] .uni-card:hover .name { color: #e8c98a; }
+  [data-page=directory] .uni-card .loc { order: 3; font-size: 14px; line-height: 1.3; color: #cbbda6; }
+  [data-page=directory] .uni-card .type { order: 4; font-size: 14px; line-height: 1.3; color: #cbbda6; }
+  [data-page=directory] .uni-card .subjects { order: 5; grid-column: 5; display: block; margin: 0; font-size: 13px; line-height: 1.4; color: #b5a58d; }
+  [data-page=directory] .uni-card .subjects span { display: inline; padding: 0; border: 0; color: inherit; font-size: inherit; }
+  [data-page=directory] .uni-card .subjects span + span::before { content: ", "; }
+  [data-page=directory] .uni-card .more { order: 6; grid-column: 6; justify-self: end; gap: 0; font-size: 0; color: #e8c98a; }
+  [data-page=directory] .uni-card .more svg { width: 18px; height: 14px; }
+  [data-page=directory] .uni-card:focus-visible { outline: 2px solid #e8c98a; outline-offset: -3px; }
+  [data-page=directory] .uni-empty { border-radius: 0; background: none; }
+  [data-page=directory] .uni-empty .lead { color: #f6efe2; } [data-page=directory] .uni-empty .muted { color: #cbbda6; } [data-page=directory] .uni-empty a { color: #e8c98a; }
+}
+@media (min-width: 1101px) and (max-width: 1299px) {
+  [data-page=directory] .dir-map { grid-template-columns: 120px minmax(0, 1fr); }
+  [data-page=directory] .dm-row, [data-page=directory] .dm-all { padding: 11px 10px; } [data-page=directory] .dm-row::before { font-size: 23px; } [data-page=directory] .dm-name { font-size: 12px; }
+}
+@media (min-width: 1101px) and (prefers-reduced-motion: no-preference) {
+  .js [data-page=directory] .uni-grid > li { animation: dbFlip .5s cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(var(--n, 0) * 28ms); }
+}
+@keyframes dbFlip { from { opacity: 0; transform: perspective(600px) rotateX(-70deg); } to { opacity: 1; transform: none; } }
+
+/* v194: hovering a university on the flight map: a gold half-gradient box that opens from its number (mirrored on the left side) */
+@media (min-width: 1101px) {
+  .tm-list li { align-items: stretch; }
+  .tm-row { position: relative; isolation: isolate; height: 100%; }
+  .tm-row::before { content: ""; position: absolute; inset: 0 -16px 0 -9px; height: min(100% - 4px, 68px); margin: auto 0; z-index: -1; box-sizing: border-box; border: 1px solid #b98a48; border-radius: 16px; background: linear-gradient(90deg, #e3bf7c 0%, #efd9ab 30%, #f6ead080 56%, #fbf8f200 80%); opacity: 0; transform: scaleX(.9); transform-origin: 0 50%; transition: opacity .25s, transform .4s cubic-bezier(.2, .8, .2, 1); pointer-events: none; }
+  .tm-list--l .tm-row::before { inset: 0 -9px 0 -16px; background: linear-gradient(270deg, #e3bf7c 0%, #efd9ab 30%, #f6ead080 56%, #fbf8f200 80%); transform-origin: 100% 50%; }
+  .tm-row:is(:hover, .is-cur)::before { opacity: 1; transform: none; }
+  .tm-row:hover:not(.is-cur) i { color: #5d3a16; }
+  .tm-row:is(:hover, .is-cur) b { color: #5d3a16; }
+  .tm-row.is-cur .tm-em, .tm-row:hover .tm-em { color: #6b4a22; }
+  .tm-row:focus-visible { outline-offset: 2px; border-radius: 16px; }
+}
+@media (min-width: 1101px) and (max-height: 800px) { .tm-row::before { height: calc(100% - 2px); border-radius: 12px; } }
+@media (min-width: 1101px) and (max-width: 1400px) { .tm-row::before { right: -10px; } .tm-list--l .tm-row::before { right: -9px; left: -10px; } }
+
+/* v195: the flight map in 3D (map-3d.js). A pin stands on the chosen city and carries its name. */
+.tm-3d { display: none; }
+@media (min-width: 1101px) {
+  .tm-3d { display: block; position: absolute; z-index: 0; max-width: none; pointer-events: none; }
+  .tm.is-3d .tm-map svg { visibility: hidden; }
+  .tm.is-3d .tm-city::before { width: 9px; height: 9px; }
+  .tm.is-3d .tm-city.is-on::before { width: 10px; height: 10px; box-shadow: 0 0 0 3px #fff6e2; }
+  .tm.is-3d .tm-city.is-on::after { content: ""; position: absolute; left: 12px; bottom: 17px; width: 2px; height: 34px; background: linear-gradient(0deg, #a3111f, #5d3a16); }
+  .tm.is-3d .tm-city span { inset: auto auto 50px; }
+}
+
+/* v196: English score section. A light gold rim on the benchmark card; the score panel's content sits in the middle,
+   with the same space above and below. The result box keeps one height, so nothing moves while the slider is dragged. */
+@media (min-width: 761px) { .ck2 .checker-intro { box-shadow: 0 0 0 1.5px #cda869, 0 0 0 5px #fff8e880, 0 24px 44px -34px #5a3c1999; } }
+@media (min-width: 901px) {
+  .ck2 .checker { display: flex; flex-direction: column; justify-content: center; }
+  .ck2 .ck-gauge { max-width: 500px; margin-top: 30px; }
+  .ck2 .ck-hint { margin-top: 20px; }
+  .ck2 .ck-slide-w { min-height: 71px; margin-top: 6px; }
+  .ck2 .verdict { box-sizing: border-box; min-height: 160px; margin-top: 12px; align-content: center; }
+}
+@media (min-width: 901px) and (max-width: 1240px) { .ck2 .verdict { min-height: 186px; } }
